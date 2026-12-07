@@ -1,0 +1,80 @@
+---
+import { Image, Picture } from 'astro:assets';
+import pabloHero from '../assets/pablo-hero.webp';
+import monogramAR from '../assets/brand/monograma-AR.png';
+import starMark from '../assets/brand/archon-simbolo-estrella.webp';
+import type { Dict } from '../i18n/es';
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+---
+
+<section class="hero" id="inicio" data-theme="dark" data-hero aria-labelledby="hero-title">
+  <div class="hero__bg" data-hero-bg aria-hidden="true">
+    <canvas class="hero__canvas" data-hero-canvas></canvas>
+    <div class="hero__grain"></div>
+    <Image src={starMark} alt="" width={512} height={525} class="hero__watermark" />
+  </div>
+
+  <div class="container hero__top mono">
+    <span>{t.hero.top}</span>
+    <span>{t.hero.place}</span>
+    <span data-local-time data-locale={t.localeTime}>--:--</span>
+  </div>
+
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow mono reveal">{t.hero.eyebrow}</p>
+      <h1 id="hero-title" class="hero__title">
+        <span class="line"><span style="--d: 0ms">{t.hero.line1} <em>{t.hero.line1em}</em></span></span>
+        <span class="line"><span style="--d: 140ms">{t.hero.line2} <em>{t.hero.line2em}</em></span></span>
+      </h1>
+      <p class="hero__lead reveal" style="--d: 360ms">{t.hero.lead}</p>
+      <div class="hero__actions reveal" style="--d: 480ms">
+        <a class="btn btn--primary" href="#trabajos">{t.hero.cta}</a>
+      </div>
+      <p class="hero__plus mono reveal" style="--d: 600ms">{t.hero.plus}</p>
+    </div>
+
+    <figure class="hero__figure">
+      <div class="hero__arch" data-parallax>
+        <Picture
+          src={pabloHero}
+          formats={['avif', 'webp']}
+          fallbackFormat="webp"
+          widths={[480, 800, 1086]}
+          sizes="(min-width: 900px) 34vw, 90vw"
+          alt={t.hero.portraitAlt}
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+      <div class="hero__stamp" aria-hidden="true">
+        <svg class="hero__ring" viewBox="0 0 120 120" focusable="false">
+          <defs>
+            <path id="hero-ring-path" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0" />
+          </defs>
+          <text><textPath href="#hero-ring-path">{t.hero.stamp} · {t.hero.stamp} ·</textPath></text>
+        </svg>
+        <Image src={monogramAR} alt="" width={781} height={665} class="hero__stamp-mono" />
+      </div>
+      <span class="hero__vertical mono" aria-hidden="true">{t.hero.figure}</span>
+      <figcaption class="hero__caption">
+        <span>{t.hero.name}</span>
+        <span class="mono">{t.hero.role}</span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="container hero__foot mono">
+    <span>{t.hero.tags}</span>
+    <a class="hero__scroll" href="#trabajos">{t.hero.scroll}</a>
+  </div>
+</section>
+
+<script>
+  import { initHero } from '../scripts/hero';
+  initHero();
+</script>

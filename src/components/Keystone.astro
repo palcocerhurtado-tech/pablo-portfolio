@@ -1,0 +1,19 @@
+---
+// Clave de bóveda: trapecio dorado del logo Archon (el cierre de la estructura).
+interface Props {
+  class?: string;
+}
+const { class: cls } = Astro.props;
+---
+
+<svg class:list={['keystone', cls]} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+  <path d="M0 0H100L62 100H38Z" />
+</svg>
+
+<style>
+  /* Solo color: el tamaño y la posición los decide quien la usa. */
+  .keystone {
+    display: block;
+    fill: var(--oro);
+  }
+</style>

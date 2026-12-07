@@ -1,0 +1,27 @@
+---
+import type { Dict } from '../i18n/es';
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+// Dos grupos idénticos para que el bucle no tenga salto. El segundo queda oculto a lectores de pantalla.
+const words = [...t.ticker, ...t.ticker];
+---
+
+<section class="ticker" aria-label={t.ticker.join(', ')} data-ticker>
+  <div class="ticker__track" data-ticker-track>
+    <div class="ticker__group">
+      {words.map((w) => (<><span class="ticker__item">{w}</span><span class="ticker__sep" aria-hidden="true">✳</span></>))}
+    </div>
+    <div class="ticker__group" aria-hidden="true">
+      {words.map((w) => (<><span class="ticker__item">{w}</span><span class="ticker__sep">✳</span></>))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initTicker } from '../scripts/ticker';
+  const el = document.querySelector<HTMLElement>('[data-ticker]');
+  if (el) initTicker(el);
+</script>

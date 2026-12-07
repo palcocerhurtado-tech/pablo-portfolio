@@ -1,0 +1,25 @@
+---
+import Keystone from './Keystone.astro';
+import type { Dict } from '../i18n/es';
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+---
+
+<div class="preloader" data-preloader role="region" aria-label={t.intro.label}>
+  <div class="preloader__center">
+    <svg class="preloader__star" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+      <path pathLength="1" d="M100 14L176 146H24Z M24 54H176L100 186Z" />
+    </svg>
+    <Keystone class="preloader__key" />
+    <span class="preloader__line" aria-hidden="true"></span>
+  </div>
+  <button class="preloader__skip" type="button" data-intro-skip>{t.intro.skip}</button>
+</div>
+
+<script>
+  import { initIntro } from '../scripts/intro';
+  initIntro();
+</script>

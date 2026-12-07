@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Ticker from '../components/Ticker.astro';
+import { es } from '../i18n/es';
+---
+
+<Base t={es} path="/">
+  <Hero t={es} />
+  <Ticker t={es} />
+</Base>

@@ -1,0 +1,40 @@
+/* Tokens de interfaz. Fuente: CLAUDE.md y PROMPT_CLAUDE_CODE.md (apartado 8). No añadir matices nuevos. */
+@layer tokens {
+  :root {
+    --obsidiana: #0b0b0b;
+    --marmol: #f4f1ec;
+    --marmol-2: #e9e3d9;
+    --oro: #a8884b; /* líneas, acentos, fondos de botón (no como texto pequeño sobre mármol) */
+    --oro-oscuro: #7c6336; /* texto dorado sobre claro */
+    --oro-claro: #c6ab77; /* dorado sobre oscuro */
+    --muted: #59564f;
+    --linea: rgb(11 11 11 / 0.18);
+    --line-dark: rgb(244 241 236 / 0.14);
+
+    --font-serif: 'Cormorant Variable', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --dur-1: 240ms;
+    --dur-2: 480ms;
+    --dur-3: 800ms;
+    --dur-4: 1200ms;
+
+    --container: 1360px;
+    --gutter: clamp(22px, 4.2vw, 80px);
+    --section-y: clamp(96px, 14vw, 180px);
+    --header-h: 76px;
+
+    --s-1: 4px;
+    --s-2: 8px;
+    --s-3: 12px;
+    --s-4: 16px;
+    --s-5: 24px;
+    --s-6: 32px;
+    --s-8: 48px;
+    --s-10: 64px;
+    --s-12: 96px;
+  }
+}

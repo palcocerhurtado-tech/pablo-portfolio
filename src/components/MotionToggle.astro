@@ -1,0 +1,19 @@
+---
+import type { Dict } from '../i18n/es';
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+---
+
+<button
+  class="motion-toggle"
+  type="button"
+  data-motion-toggle
+  data-running={t.a11y.pause}
+  data-paused={t.a11y.resume}
+>
+  <span class="motion-toggle__icon" aria-hidden="true"></span>
+  <span class="motion-toggle__label">{t.a11y.pause}</span>
+</button>

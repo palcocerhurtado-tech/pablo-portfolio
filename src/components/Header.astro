@@ -1,0 +1,90 @@
+---
+import { Image } from 'astro:assets';
+import logoClaro from '../assets/brand/archon-logo-monograma-claro.webp';
+import logoOscuro from '../assets/brand/archon-logo-monograma-oscuro.webp';
+import MotionToggle from './MotionToggle.astro';
+import type { Dict } from '../i18n/es';
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+const isEn = t.lang === 'en';
+
+const links = [
+  { href: '#trabajos', label: t.nav.work, count: t.nav.workCount },
+  { href: '#estudio', label: t.nav.universe },
+  { href: '#perfil', label: t.nav.about },
+  { href: '#certificaciones', label: t.nav.certs },
+];
+---
+
+<header class="site-header" data-header data-theme="dark">
+  <div class="container site-header__bar">
+    <a class="brand" href={isEn ? '/en/' : '/'} aria-label={t.a11y.home}>
+      <span class="brand__marks" aria-hidden="true">
+        <Image src={logoClaro} alt="" width={800} height={436} class="brand__img brand__img--dark" />
+        <Image src={logoOscuro} alt="" width={800} height={436} class="brand__img brand__img--light" />
+      </span>
+      <span class="brand__text">{t.brand.name}<span class="brand__sep"> · </span>{t.brand.tag}</span>
+    </a>
+
+    <nav class="site-nav" aria-label={t.a11y.nav}>
+      <ul>
+        {
+          links.map((l) => (
+            <li>
+              <a href={l.href}>
+                {l.label}
+                {l.count && <sup class="count">{l.count}</sup>}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="site-header__tools">
+      <nav class="lang" aria-label={t.a11y.lang}>
+        <a href="/" hreflang="es" lang="es" data-lang="es" aria-current={isEn ? undefined : 'page'}>ES</a>
+        <span class="lang__sep" aria-hidden="true">|</span>
+        <a href="/en/" hreflang="en" lang="en" data-lang="en" aria-current={isEn ? 'page' : undefined}>EN</a>
+      </nav>
+      <MotionToggle t={t} />
+      <a class="btn btn--ghost btn--sm header-cta" href="#contacto">{t.nav.contact}</a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        data-menu-toggle
+        data-open={t.a11y.menuOpen}
+        data-close={t.a11y.menuClose}
+      >
+        {t.a11y.menuOpen}
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+    <ul>
+      {
+        links.map((l) => (
+          <li>
+            <a href={l.href} data-menu-link>{l.label}</a>
+          </li>
+        ))
+      }
+      <li>
+        <a href="#contacto" data-menu-link>{t.nav.contact}</a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="progress" data-progress aria-hidden="true"></div>
+</header>
+
+<script>
+  import { initHeader } from '../scripts/header';
+  initHeader();
+</script>
