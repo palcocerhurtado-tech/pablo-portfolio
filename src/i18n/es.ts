@@ -8,6 +8,8 @@ export const es = {
     title: 'Pablo Alcocer Hurtado · Marketing, branding e IA',
     description:
       'Portfolio de Pablo Alcocer Hurtado, fundador de Archon Consultancies. Estrategia de marca, marketing e inteligencia artificial aplicada, desde Zaragoza.',
+    jobTitle: 'Fundador de Archon Consultancies',
+    ogImageAlt: 'Logotipo de Archon Consultancies: estrella dorada sobre fondo negro, con el nombre debajo',
   },
   brand: {
     name: 'PABLO ALCOCER',

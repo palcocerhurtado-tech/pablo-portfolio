@@ -45,8 +45,10 @@ export function initHero(): void {
   // WebGL: solo si el equipo lo aguanta, después del primer pintado y en un módulo aparte.
   const canvas = root.querySelector<HTMLCanvasElement>('[data-hero-canvas]');
   const bg = root.querySelector<HTMLElement>('[data-hero-bg]');
-  if (canvas && bg && canUseWebGL()) {
+  if (canvas && bg) {
     const boot = async (): Promise<void> => {
+      // La comprobación (que crea un contexto de prueba) se hace aquí, ya fuera del camino crítico.
+      if (!canUseWebGL()) return;
       const mod = await import('./webgl-hero');
       const mobile = window.matchMedia('(max-width: 767px), (pointer: coarse)').matches;
       mod.startHeroWebGL({ canvas, container: bg, mobile });
@@ -66,5 +68,8 @@ function canUseWebGL(): boolean {
   if ((navigator.hardwareConcurrency || 0) < 4) return false;
   if (typeof nav.deviceMemory === 'number' && nav.deviceMemory < 4) return false;
   const probe = document.createElement('canvas');
-  return !!(probe.getContext('webgl') || probe.getContext('experimental-webgl'));
+  const gl = (probe.getContext('webgl') ?? probe.getContext('experimental-webgl')) as WebGLRenderingContext | null;
+  if (!gl) return false;
+  gl.getExtension('WEBGL_lose_context')?.loseContext(); // libera el contexto de prueba
+  return true;
 }

@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://pablo.archonconsultancies.com/sitemap-index.xml

@@ -1,4 +1,4 @@
-// Diccionario EN. PROVISIONAL: TODO revisar el inglés completo en la Fase 4.
+// Diccionario EN. Revisado en la Fase 4 frente a es.ts. Mismas claves que el español (Dict = typeof es).
 // Glosario fijo del prompt: mantener Archon, Archon Atelier, EQCLYPSE, etc. sin traducir.
 import type { Dict } from './es';
 
@@ -6,11 +6,12 @@ export const en: Dict = {
   lang: 'en',
   htmlLang: 'en-GB',
   localeTime: 'en-GB',
-  // TODO(fase 4): revisar título y descripción en inglés.
   meta: {
     title: 'Pablo Alcocer Hurtado · Marketing, branding and AI',
     description:
       'Portfolio of Pablo Alcocer Hurtado, founder of Archon Consultancies. Brand strategy, marketing and applied artificial intelligence, from Zaragoza, Spain.',
+    jobTitle: 'Founder of Archon Consultancies',
+    ogImageAlt: 'Archon Consultancies logo: a gold star above the name on a black background',
   },
   brand: {
     name: 'PABLO ALCOCER',
@@ -45,7 +46,6 @@ export const en: Dict = {
     top: 'SELECTED PORTFOLIO — 2026',
     place: 'ZARAGOZA, SPAIN',
     eyebrow: 'CREATIVITY THAT TAKES SHAPE',
-    // TODO(fase 4): titular EN provisional, proponer variante si hace falta.
     line1: 'Ideas with',
     line1em: 'character.',
     line2: 'Systems with',
@@ -62,7 +62,6 @@ export const en: Dict = {
     role: 'FOUNDER · ARCHON',
   },
   ticker: ['STRATEGY', 'Design', 'ARTIFICIAL INTELLIGENCE', 'Character'],
-  // TODO(fase 4): textos de Trabajo en inglés provisionales; revisar tono y titulares.
   work: {
     kicker: '01 / SELECTED WORK',
     title: 'From idea to the real world.',
@@ -277,7 +276,6 @@ export const en: Dict = {
       },
     ],
   },
-  // TODO(fase 4): textos de Fase 3 en inglés provisionales; revisar tono.
   profile: {
     kicker: '04 / BEHIND THE WORK',
     title: 'Curiosity as the engine.',
@@ -320,7 +318,7 @@ export const en: Dict = {
       },
       {
         period: 'MAY–JUN 2026',
-        title: 'Scoring of public-sector examinations',
+        title: 'Scoring of public-sector competitive exams (oposiciones)',
         org: 'Cegos España',
         items: [
           'Review and scoring of documentation in a public selection process.',
@@ -350,8 +348,8 @@ export const en: Dict = {
     eduKicker: 'EDUCATION & LANGUAGES',
     eduTitle: 'A foundation that keeps growing.',
     education: [
-      { period: 'CURRENT / 2ND YEAR', title: 'Marketing and Advertising', org: 'CFGS · Montessori Zaragoza', note: 'Expected completion: March 2027' },
-      { period: 'QUALIFICATION / 2022', title: 'Social Sciences', org: 'Baccalaureate · IES Molina de Aragón', note: '' },
+      { period: 'CURRENT / 2ND YEAR', title: 'Higher Vocational Diploma (CFGS) in Marketing and Advertising', org: 'Montessori Zaragoza', note: 'Expected completion: March 2027' },
+      { period: 'QUALIFICATION / 2022', title: 'Social Sciences Baccalaureate', org: 'Spanish Bachillerato · IES Molina de Aragón', note: '' },
       { period: '2019–2020', title: 'Halifax, Canada', org: 'Academic exchange · Halifax High School', note: 'Fluent use of English' },
     ],
     languages: [

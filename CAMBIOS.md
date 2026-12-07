@@ -92,3 +92,46 @@ Decisiones tomadas, desviaciones del prompt y pendientes de Pablo. Se actualiza 
 - ¿Publico el teléfono como enlace `tel:`?
 - Certificaciones: ¿quieres añadir emisor, fecha o enlace de verificación para cada una?
 - Los textos EN de esta fase son provisionales y se revisan en la Fase 4.
+
+## Decisiones de la Fase 4
+
+- **Inglés revisado frente a `es.ts`, clave por clave.** Se mantiene el sentido de cada texto; no se añade nada que no esté en español. Correcciones al glosario del prompt: CFGS → «Higher Vocational Diploma (CFGS) in Marketing and Advertising»; Bachillerato → «Social Sciences Baccalaureate» con «Spanish Bachillerato» como centro; baremación de oposiciones → «scoring of public-sector competitive exams (oposiciones)». Se retiran los `TODO(fase 4)`.
+- **Inglés británico (`en-GB`),** coherente con `htmlLang`: «judgement», «recognisable», «rigour».
+- **JSON-LD `Person` por idioma:** nombre, `jobTitle`, `url`, `address` solo con localidad (Zaragoza) y país (ES), `worksFor` Archon Consultancies, `sameAs` (LinkedIn, GitHub, archonconsultancies.com) y `knowsLanguage`. Sin teléfono ni dirección postal.
+- **Sitemap:** `@astrojs/sitemap` con hreflang `es-ES` y `en-GB`. La 404 no aparece. `robots.txt` apunta a `sitemap-index.xml`.
+- **Redes sociales:** `og:site_name`, `og:image:alt`, dimensiones 1200×630 y etiquetas Twitter completas (título, descripción, imagen y alt). Los textos alternativos salen del diccionario de cada idioma.
+- **Manifest:** los iconos apuntaban a `/assets/brand/v2/`, que no existe en el sitio. Ahora apuntan a `/favicon/`. Los 3 responden 200.
+- **Accesibilidad (corregido en esta fase):**
+  - En móvil, la etiqueta del botón de pausa estaba con `display: none`, así que el botón no tenía nombre accesible. Ahora la etiqueta se oculta visualmente y sigue siendo el nombre.
+  - Los controles de cabecera (logo, ES | EN, menú, pausa) tenían 8–44 px de alto o ancho. Ahora todos miden al menos 44 × 44 px.
+- **WebGL del hero:** la comprobación de capacidad (que crea un contexto de prueba) estaba en el camino crítico. Ahora se hace dentro del arranque diferido y el contexto de prueba se libera.
+
+## Rendimiento y SEO medidos (Fase 4)
+
+Lighthouse móvil simulado sobre `astro preview`, dos ejecuciones por página:
+
+| Página | Rendimiento | Accesibilidad | Buenas prácticas | SEO | LCP | TBT | CLS |
+|---|---|---|---|---|---|---|---|
+| ES | 95–98 | 100 | 100 | 100 | 2,1 s | 20 ms | 0 |
+| EN | 96–97 | 100 | 100 | 100 | 2,6 s | 0 ms | 0 |
+
+- Antes del ajuste del WebGL, ES marcaba 62–69 por un bloqueo de 1,5–1,7 s. Ese bloqueo era de arranque en frío y afectaba también a EN si cargaba primero.
+- **Lo que no he podido comprobar:** en este equipo el WebGL usa el renderizador por software de Chrome (SwiftShader). La primera creación de contexto tarda unos 2,3 s en una ventana nueva. En un móvil real con GPU el coste debería ser mucho menor, pero no lo he medido. Necesita comprobación en un dispositivo.
+- Peso total de la página: 496 KiB. JavaScript gzip: 66 KB (presupuesto 110). CSS gzip: 10 KB (presupuesto 40).
+- Imágenes dentro de límites: retratos de 1086 y 1200 px de ancho (máx. 1600), fondos de 1254 px (máx. 2000) y el render del templo de 173 KB.
+
+## Comprobaciones de la Fase 4 (evidencia)
+
+- `npm run check`: 0 errores, 0 avisos, 0 pistas (48 archivos).
+- `npm run build`: completo, 4 páginas, sitemap generado.
+- `node scripts/qa-fase4.mjs`: 38/38 OK. Cubre atributos de idioma y OG por locale, canonical, hreflang, un único `h1`, JSON-LD válido, EN sin restos de español visibles, robots, sitemap, manifest, iconos, 404 con código 404 y `noindex` (ES y EN), axe sin violaciones serias en las cuatro páginas y en móvil (ES y EN), foco inicial en «Saltar al contenido» con anillo de 2 px y objetivos táctiles de 44 px en móvil.
+- Regresiones: `qa-fase2.mjs` 26/26 y `qa-fase3.mjs` 31/31 tras los cambios.
+- Enlaces: los 36 enlaces y recursos internos del build existen. Externos: GitHub y archonconsultancies.com responden; LinkedIn devuelve 999, que es su respuesta a peticiones automáticas, no un enlace roto. El `hreflang` a `pablo.archonconsultancies.com/en/` da 404 hasta que se publique el sitio (Fase 5).
+- `npm run shots` con `OUT=capturas/fase4`: 8 vistas sin incidencias salvo los avisos de GPU de la prueba.
+- Informes de Lighthouse en `reports/` (no se versionan).
+
+## Pendientes de Pablo (Fase 4)
+
+- **Logotipos con texto en español:** el pie y la imagen de redes (`og-image`) muestran «Dos fuerzas, una arquitectura» dentro del logo. ¿Mantengo el logo tal cual o preparas una versión en inglés?
+- **Tono del inglés:** he usado inglés británico (`en-GB`). ¿Prefieres americano?
+- **Titular del hero EN:** «Ideas with character. Systems with judgement.» Es la propuesta del prompt; si tienes otra, la cambio.

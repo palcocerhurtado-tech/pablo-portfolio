@@ -56,7 +56,7 @@
 - Fase 4: inglés completo, SEO, JSON-LD, favicons y manifest, Lighthouse.
 - Fase 5: despliegue, `DESPLIEGUE.md`, `README.md`.
 
-## FASE 3 · Perfil, certificaciones, contacto, pie, 404, cursor · completada, pendiente de OK
+## FASE 3 · Perfil, certificaciones, contacto, pie, 404, cursor · completada y aprobada
 
 ### Qué hay
 - `src/components/Profile.astro` (#perfil): biografía, enlaces (LinkedIn, GitHub, Archon), línea temporal con 5 experiencias (la línea se rellena al hacer scroll), formación e idiomas, cuatro bloques de competencias y «Próximo paso».
@@ -79,6 +79,29 @@
 - Fase 4: inglés completo (los textos EN de esta fase son provisionales), SEO, JSON-LD, favicons y manifest, `sitemap`, axe completo, Lighthouse.
 - Decisiones para Pablo: retrato del hero (generado por IA; recomendable foto real), foto de «Sobre mí» (selfie; recomendable foto profesional), correo principal (corporativo de hotmail o personal de gmail), publicar el teléfono, certificaciones sin emisor ni fecha, texto de EQCLYPSE restaurado (recorte).
 
+## FASE 4 · Inglés revisado, SEO, favicons, accesibilidad, rendimiento · completada, pendiente de OK
+
+### Qué hay
+- **Inglés:** revisado clave por clave frente a `src/i18n/es.ts`. Correcciones al glosario (CFGS, Bachillerato, oposiciones). Sin `TODO` pendientes.
+- **SEO:** JSON-LD `Person` por idioma (sin teléfono ni dirección completa); sitemap con `@astrojs/sitemap` y hreflang `es-ES`/`en-GB`; `robots.txt` apunta al sitemap; etiquetas Open Graph y Twitter completas.
+- **Favicons:** el manifest apuntaba a `/assets/brand/v2/`, que no existe. Ahora apunta a `/favicon/`.
+- **Accesibilidad:** el botón de pausa en móvil tenía nombre accesible vacío (la etiqueta estaba oculta con `display: none`); ahora se oculta visualmente. Logo, selector de idioma, menú y pausa miden al menos 44 px.
+- **Rendimiento:** la comprobación de WebGL del hero se hace en el arranque diferido, y el contexto de prueba se libera.
+
+### Comprobaciones (evidencia)
+- `npm run check`: 0 errores, 0 avisos, 0 pistas (48 archivos).
+- `npm run build`: completo, 4 páginas, sitemap generado.
+- `node scripts/qa-fase4.mjs`: 38/38 OK (idioma, metadatos, JSON-LD, sitemap, manifest, 404, axe en 4 páginas y en móvil, foco, objetivos táctiles).
+- Regresiones: `qa-fase2.mjs` 26/26, `qa-fase3.mjs` 31/31.
+- Lighthouse móvil (`npm run lh`, dos ejecuciones): ES rendimiento 95–98, EN 96–97; accesibilidad, buenas prácticas y SEO 100 en ambas. LCP ES 2,1 s, EN 2,6 s; TBT 20 ms y 0 ms; CLS 0.
+- Pendiente de comprobar en dispositivo: el coste de arranque del WebGL (≈2,3 s con el renderizador por software de este equipo).
+- JavaScript gzip 66 KB (presupuesto 110). CSS gzip 10 KB (presupuesto 40).
+- Capturas en `capturas/fase4/`. Informes en `reports/` (no se versionan).
+
+### Pendientes (no son de esta fase)
+- Fase 5: `.github/workflows/deploy.yml`, `DESPLIEGUE.md`, `README.md`, nota de `404.html` raíz para la versión EN, limpieza y build final. El enlace `hreflang` a `/en/` dará 404 hasta que el dominio apunte a este build.
+- Decisiones para Pablo (ver `CAMBIOS.md`): logos con el lema en español, inglés británico o americano, titular del hero EN, y las pendientes de Fase 3.
+
 ## Comandos útiles
 ```bash
 npm install          # instala dependencias (ya hecho)
@@ -90,6 +113,7 @@ npm run contrast     # contraste WCAG de las parejas de color
 npm run shots        # capturas y comprobaciones en capturas/
 node scripts/qa-fase2.mjs   # 26 comprobaciones de la Fase 2 (con preview en marcha)
 node scripts/qa-fase3.mjs   # 31 comprobaciones de la Fase 3 (con preview en marcha)
+node scripts/qa-fase4.mjs   # 38 comprobaciones de la Fase 4 (con preview en marcha)
 npm run poster       # regenera public/img/hero-poster.webp (requiere preview en marcha)
 npm run lh           # Lighthouse móvil (Fase 4)
 ```

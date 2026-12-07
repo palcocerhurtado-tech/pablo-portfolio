@@ -13,3 +13,6 @@ PASOS.md
 
 # Capturas de verificación: se generan con `npm run shots` y no se versionan (10 MB)
 capturas/
+
+# Informes de Lighthouse: se generan con `npm run lh` y no se versionan
+reports/
