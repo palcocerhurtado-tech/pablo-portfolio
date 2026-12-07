@@ -1,0 +1,226 @@
+---
+// Visual de un proyecto: imagen (con AVIF/WebP) o composición propia (HTML/CSS/SVG) cuando el proyecto no tiene imagen.
+// Las composiciones son decorativas: no muestran datos ni resultados.
+import { Picture } from 'astro:assets';
+import eqclypsePhoto from '../assets/work/eqclypse-photo.webp';
+import archonTemple from '../assets/work/archon-temple-dark.webp';
+import atelierMetal from '../assets/work/atelier-metal.webp';
+import atelierPaper from '../assets/work/atelier-paper-wordmark.webp';
+import type { Dict } from '../i18n/es';
+
+interface Props {
+  t: Dict;
+  id: string;
+  sizes: string;
+}
+const { t, id, sizes } = Astro.props;
+const project = t.work.projects.find((p) => p.id === id);
+if (!project) throw new Error(`Proyecto desconocido: ${id}`);
+
+const images: Record<string, ImageMetadata> = {
+  eqclypse: eqclypsePhoto,
+  archon: archonTemple,
+  atelier: atelierMetal,
+  openstudio: atelierPaper,
+};
+const image = images[id];
+
+// Velas decorativas de QuantBot: alturas fijas (sin datos).
+const candles = Array.from({ length: 14 }, (_, i) => ({
+  x: 14 + i * 21,
+  body: 26 + ((i * 53) % 70),
+  base: 46 + ((i * 37) % 60),
+  wick: 8 + ((i * 29) % 22),
+  up: i % 3 !== 0,
+  delay: i * 140,
+}));
+---
+
+{
+  image && (
+    <div class="visual visual--img">
+      <Picture
+        src={image}
+        formats={['avif', 'webp']}
+        fallbackFormat="webp"
+        widths={[640, 960, 1280]}
+        sizes={sizes}
+        alt={project.alt}
+      />
+    </div>
+  )
+}
+
+{
+  id === 'adv' && (
+    <div class="visual visual--terminal" aria-hidden="true">
+      <div class="visual__bar">
+        <span></span><span></span><span></span>
+      </div>
+      <p class="visual__line">{t.work.compose.advLine}</p>
+      <p class="visual__caption mono">{t.work.compose.advLabel}</p>
+    </div>
+  )
+}
+
+{
+  id === 'quantbot' && (
+    <div class="visual visual--candles" aria-hidden="true">
+      <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" focusable="false">
+        {candles.map((c) => (
+          <g class="candle" style={`--i: ${c.delay}ms`}>
+            <line x1={c.x + 5} x2={c.x + 5} y1={200 - c.base - c.body - c.wick} y2={200 - c.base} class={c.up ? 'candle__wick candle__wick--up' : 'candle__wick'} />
+            <rect x={c.x} y={200 - c.base - c.body} width="10" height={c.body} class={c.up ? 'candle__body candle__body--up' : 'candle__body'} />
+          </g>
+        ))}
+      </svg>
+      <p class="visual__caption mono">{t.work.compose.quantLabel}</p>
+    </div>
+  )
+}
+
+{
+  id === 'contactcard' && (
+    <div class="visual visual--card" aria-hidden="true">
+      <p class="visual__kicker mono">{t.brand.tag}</p>
+      <p class="visual__name">{t.hero.name}</p>
+      <ul class="visual__chips mono">
+        {t.work.compose.cardChips.map((chip) => (
+          <li>{chip}</li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+<style>
+  @layer components {
+    .visual--img {
+      padding: 0;
+      display: block;
+    }
+    .visual--img picture,
+    .visual--img img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .visual {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      align-content: center;
+      gap: var(--s-4);
+      padding: clamp(20px, 3vw, 40px);
+      background: var(--obsidiana);
+      color: var(--marmol);
+      overflow: hidden;
+    }
+
+    .visual__caption {
+      position: absolute;
+      left: clamp(20px, 3vw, 40px);
+      bottom: clamp(16px, 2.4vw, 28px);
+      margin: 0;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--oro-claro);
+    }
+
+    .visual--terminal .visual__bar {
+      display: flex;
+      gap: 8px;
+    }
+    .visual--terminal .visual__bar span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgb(244 241 236 / 0.3);
+    }
+    .visual--terminal .visual__line {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 3.4vw, 2.6rem);
+      line-height: 1.1;
+    }
+
+    .visual--candles svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .candle__wick {
+      stroke: rgb(244 241 236 / 0.4);
+      stroke-width: 1.5;
+    }
+    .candle__wick--up {
+      stroke: var(--oro-claro);
+    }
+    .candle__body {
+      fill: rgb(244 241 236 / 0.3);
+      transform-box: fill-box;
+      transform-origin: bottom;
+    }
+    .candle__body--up {
+      fill: var(--oro-claro);
+    }
+    html[data-motion='running'] .candle__body {
+      animation: candle 4.8s var(--ease-in-out) infinite alternate;
+      animation-delay: var(--i);
+    }
+    @keyframes candle {
+      from {
+        transform: scaleY(0.55);
+      }
+      to {
+        transform: scaleY(1);
+      }
+    }
+
+    .visual--card {
+      background: var(--obsidiana);
+      border: 1px solid rgb(198 171 119 / 0.35);
+      margin: clamp(16px, 4vw, 48px);
+      width: auto;
+      height: auto;
+      min-height: 60%;
+    }
+    .visual__kicker {
+      margin: 0;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--oro-claro);
+    }
+    .visual__name {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.6vw, 3rem);
+      line-height: 1.05;
+    }
+    .visual__chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+    }
+    .visual__chips li {
+      border: 1px solid rgb(198 171 119 / 0.5);
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html[data-motion='running'] .candle__body {
+        animation: none;
+      }
+    }
+  }
+</style>

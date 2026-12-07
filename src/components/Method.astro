@@ -1,0 +1,244 @@
+---
+// 03 · Cómo pienso. Escritorio: bloque izquierdo sticky y cuatro pasos a la derecha con línea de progreso dorada.
+// Cada paso es un <details> accesible. Móvil: apilado sin sticky.
+import { Image, Picture } from 'astro:assets';
+import outlineMark from '../assets/logos/archon-outline.png';
+import pabloAbout from '../assets/pablo-about.webp';
+import type { Dict } from '../i18n/es';
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+---
+
+<section class="method" id="metodo" data-theme="light" aria-labelledby="method-title" data-method>
+  <div class="container method__grid">
+    <div class="method__stage">
+      <Image src={outlineMark} alt="" width={420} class="method__mark" aria-hidden="true" />
+      <p class="kicker mono">{t.method.kicker}</p>
+      <h2 id="method-title" class="method__title">{t.method.title}</h2>
+      <p class="method__lead">{t.method.lead}</p>
+      <p class="method__tag mono">{t.method.tag}</p>
+      <p class="method__tagline">{t.method.tagline}</p>
+      <figure class="method__photo" data-reveal="mask">
+        <Picture
+          src={pabloAbout}
+          formats={['avif', 'webp']}
+          fallbackFormat="webp"
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 900px) 30vw, 80vw"
+          alt={t.method.photoAlt}
+          loading="lazy"
+        />
+        <figcaption class="mono">{t.method.photoCaption}</figcaption>
+      </figure>
+    </div>
+
+    <div class="method__steps">
+      <div class="method__progress" aria-hidden="true"><span data-method-progress></span></div>
+      <ol class="steps">
+        {
+          t.method.steps.map((s, i) => (
+            <li class="steps__item" data-step={i}>
+              <details class="step" open={i === 0}>
+                <summary class="step__sum">
+                  <span class="step__num mono">0{i + 1}</span>
+                  <h3 class="step__title">{s.title}</h3>
+                  <span class="step__plus" aria-hidden="true"></span>
+                </summary>
+                <p class="step__copy">{s.copy}</p>
+              </details>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  @layer components {
+    .method {
+      overflow-x: clip;
+      padding-block: var(--section-y);
+      background: var(--marmol);
+      color: var(--obsidiana);
+    }
+    .method__grid {
+      display: grid;
+      gap: var(--s-10);
+    }
+    .method__stage {
+      position: relative;
+      display: grid;
+      gap: var(--s-4);
+      align-content: start;
+    }
+    .method__mark {
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: clamp(200px, 26vw, 360px);
+      height: auto;
+      opacity: 0.07;
+      pointer-events: none;
+    }
+    .method__title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 5vw, 4.6rem);
+      line-height: 1;
+      font-weight: 500;
+    }
+    .method__lead {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 44ch;
+    }
+    .method__tag {
+      margin: var(--s-4) 0 0;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+    .method__tagline {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      color: var(--oro-oscuro);
+    }
+    .method__photo {
+      margin: var(--s-6) 0 0;
+      max-width: 420px;
+    }
+    .method__photo img {
+      width: 100%;
+      height: auto;
+    }
+    .method__photo figcaption {
+      margin-top: var(--s-2);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    .method__steps {
+      position: relative;
+      padding-left: 28px;
+    }
+    .method__progress {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--linea);
+      overflow: hidden;
+    }
+    .method__progress span {
+      position: absolute;
+      inset: 0;
+      background: var(--oro);
+      transform-origin: top center;
+      transform: scaleY(0);
+    }
+    .steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .steps__item {
+      border-bottom: 1px solid var(--linea);
+    }
+    .steps__item:first-child {
+      border-top: 1px solid var(--linea);
+    }
+    .step__sum {
+      display: grid;
+      grid-template-columns: 56px 1fr 32px;
+      align-items: center;
+      gap: var(--s-3);
+      min-height: 72px;
+      padding-block: var(--s-5);
+      cursor: pointer;
+      list-style: none;
+    }
+    .step__sum::-webkit-details-marker {
+      display: none;
+    }
+    .step__sum:focus-visible {
+      outline: 2px solid var(--oro-oscuro);
+      outline-offset: 4px;
+    }
+    .step__num {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--oro-oscuro);
+    }
+    .step__title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+      line-height: 1.1;
+      font-weight: 500;
+    }
+    .step__plus {
+      position: relative;
+      width: 32px;
+      height: 32px;
+    }
+    .step__plus::before,
+    .step__plus::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 14px;
+      height: 1.5px;
+      background: var(--obsidiana);
+      transform: translate(-50%, -50%);
+      transition: transform var(--dur-2) var(--ease-out);
+    }
+    .step__plus::after {
+      transform: translate(-50%, -50%) rotate(90deg);
+    }
+    .step[open] .step__plus::after {
+      transform: translate(-50%, -50%) rotate(0deg);
+    }
+    .step__copy {
+      margin: 0;
+      padding: 0 0 var(--s-6) 72px;
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--muted);
+      max-width: 56ch;
+    }
+
+    @media (min-width: 900px) {
+      .method__grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        align-items: start;
+        gap: clamp(48px, 7vw, 120px);
+      }
+      .method__stage {
+        position: sticky;
+        top: 0;
+        min-height: 100dvh;
+        align-content: center;
+        padding-top: var(--s-12);
+      }
+      .method__steps {
+        padding-top: var(--s-12);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .method__photo {
+        clip-path: none;
+      }
+    }
+  }
+</style>

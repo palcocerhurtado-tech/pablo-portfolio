@@ -1,0 +1,397 @@
+---
+// 02 · Universo Archon. Escritorio: texto sticky a la izquierda con crossfade, imágenes a sangre a la derecha.
+// Móvil: tres bloques apilados (texto e imagen por identidad). Sin JS todo queda visible.
+import { Image, Picture } from 'astro:assets';
+import templeImg from '../assets/work/archon-temple-dark.webp';
+import marbleImg from '../assets/universe-marble.webp';
+import metalImg from '../assets/work/atelier-metal.webp';
+import logoConsultanciesClaro from '../assets/logos/consultancies-horizontal-claro.webp';
+import logoConsultanciesOscuro from '../assets/logos/consultancies-horizontal-oscuro.webp';
+import logoPrimary from '../assets/logos/archon-primary.png';
+import logoSymbol from '../assets/logos/archon-symbol.png';
+import logoOutline from '../assets/logos/archon-outline.png';
+import logoOutlineWordmark from '../assets/logos/archon-outline-wordmark.png';
+import logoMonogram from '../assets/logos/atelier-monogram.png';
+import type { Dict } from '../i18n/es';
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+
+const images: ImageMetadata[] = [templeImg, marbleImg, metalImg];
+// Logo de cada identidad según la jerarquía de brand/LEEME.md: Consultancies usa la versión v2 (estrella).
+const logos = [
+  { src: logoConsultanciesClaro, width: 300 },
+  { src: logoOutlineWordmark, width: 300 },
+  { src: logoMonogram, width: 120 },
+];
+const archive = [
+  { src: logoConsultanciesOscuro, ...t.universe.archive[0] },
+  { src: logoPrimary, ...t.universe.archive[1] },
+  { src: logoSymbol, ...t.universe.archive[2] },
+  { src: logoOutline, ...t.universe.archive[3] },
+  { src: logoOutlineWordmark, ...t.universe.archive[4] },
+  { src: logoMonogram, ...t.universe.archive[5] },
+];
+---
+
+<section class="universe" id="estudio" data-theme="dark" aria-labelledby="universe-title" data-universe>
+  <div class="container universe__head">
+    <p class="kicker mono">{t.universe.kicker}</p>
+    <h2 id="universe-title" class="universe__title">{t.universe.title}</h2>
+    <p class="universe__lead">{t.universe.lead}</p>
+    <ul class="palette mono" aria-label="Paleta">
+      {t.universe.palette.map((c) => <li>{c}</li>)}
+    </ul>
+  </div>
+
+  <div class="universe__grid" data-grid>
+    <div class="universe__stage">
+      {
+        t.universe.identities.map((it, i) => (
+          <div class="universe__copy" data-copy={i} data-active={i === 0 ? 'true' : undefined}>
+            <p class="universe__index mono">{it.index}</p>
+            <Image
+              src={logos[i].src}
+              alt=""
+              width={logos[i].width}
+              class={i === 0 ? 'universe__logo' : i === 1 ? 'universe__logo is-tile' : 'universe__logo is-inverted'}
+            />
+            <h3 class="universe__name">{it.name}</h3>
+            <p class="universe__sub">{it.title}</p>
+            <p class="universe__text">{it.copy}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    {
+      t.universe.identities.map((it, i) => (
+        <figure class="universe__figure" data-figure={i}>
+          <div class="universe__img" data-parallax>
+            <Picture
+              src={images[i]}
+              formats={['avif', 'webp']}
+              fallbackFormat="webp"
+              widths={[720, 1080, 1440]}
+              sizes="(min-width: 900px) 58vw, 100vw"
+              alt={it.alt}
+              loading="lazy"
+            />
+          </div>
+        </figure>
+      ))
+    }
+    <div class="universe__veil" aria-hidden="true"></div>
+  </div>
+
+  <div class="container universe__archive">
+    <details class="archive">
+      <summary class="archive__toggle mono">{t.universe.archiveToggle}</summary>
+      <ul class="archive__grid">
+        {
+          archive.map((a) => (
+            <li class="archive__item">
+              <div class="archive__tile">
+                <Image src={a.src} alt={a.alt} width={280} class="archive__logo" />
+              </div>
+              <p class="mono">{a.label}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </details>
+  </div>
+</section>
+
+<style>
+  @layer components {
+    .universe {
+      position: relative;
+      padding-block: var(--section-y);
+      background: var(--obsidiana);
+      color: var(--marmol);
+      overflow-x: clip;
+    }
+    .universe__head {
+      display: grid;
+      gap: var(--s-4);
+      max-width: 880px;
+    }
+    .universe__title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(2.6rem, 6vw, 5.6rem);
+      line-height: 1;
+      font-weight: 500;
+    }
+    .universe__title em,
+    .universe__text em {
+      color: var(--oro-claro);
+    }
+    .universe__lead {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+      max-width: 60ch;
+    }
+    .palette {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--s-3);
+      margin: var(--s-4) 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+    }
+    .palette li {
+      padding: 6px 12px;
+      border: 1px solid rgb(198 171 119 / 0.5);
+      border-radius: 999px;
+      color: var(--oro-claro);
+    }
+
+    .universe__grid {
+      margin-top: var(--s-10);
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-6);
+    }
+    .universe__stage {
+      display: contents;
+    }
+    .universe__copy {
+      display: grid;
+      gap: var(--s-3);
+      max-width: 520px;
+      padding-inline: var(--gutter);
+      order: var(--order);
+    }
+    .universe__copy[data-copy='0'] {
+      --order: 1;
+    }
+    .universe__copy[data-copy='1'] {
+      --order: 3;
+    }
+    .universe__copy[data-copy='2'] {
+      --order: 5;
+    }
+    .universe__figure {
+      margin: 0;
+      order: 2;
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: var(--obsidiana);
+    }
+    .universe__figure[data-figure='1'] {
+      order: 4;
+    }
+    .universe__figure[data-figure='2'] {
+      order: 6;
+    }
+    .universe__img {
+      position: absolute;
+      inset: -12% 0;
+      will-change: transform;
+    }
+    .universe__img :global(img) {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .universe__index {
+      margin: 0;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--oro-claro);
+    }
+    .universe__logo {
+      width: clamp(180px, 22vw, 280px);
+      height: auto;
+      margin-block: var(--s-2);
+    }
+    .universe__logo.is-inverted {
+      filter: invert(1);
+    }
+    .universe__logo.is-tile {
+      width: auto;
+      height: auto;
+      max-width: min(100%, 280px);
+      background: var(--marmol);
+      padding: 12px 16px;
+    }
+    .universe__name {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.6vw, 3.2rem);
+      line-height: 1;
+      font-weight: 500;
+    }
+    .universe__sub {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      color: var(--oro-claro);
+    }
+    .universe__text {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+    }
+
+    .universe__veil {
+      display: none;
+    }
+
+    /* Archivo de símbolos */
+    .universe__archive {
+      margin-top: var(--s-12);
+    }
+    .archive__toggle {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding-inline: 4px;
+      border-bottom: 1px solid var(--oro-claro);
+      list-style: none;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: var(--oro-claro);
+    }
+    .archive__toggle::-webkit-details-marker {
+      display: none;
+    }
+    .archive__toggle:focus-visible {
+      outline: 2px solid var(--oro-claro);
+      outline-offset: 4px;
+    }
+    .archive__grid {
+      list-style: none;
+      margin: var(--s-6) 0 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--s-4);
+    }
+    .archive__tile {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 4 / 3;
+      background: var(--marmol);
+      padding: clamp(16px, 3vw, 32px);
+    }
+    .archive__logo {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+    }
+    .archive__item p {
+      margin: var(--s-2) 0 0;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--ink-soft);
+    }
+
+    @media (min-width: 900px) {
+      .universe__grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+        gap: 0 clamp(32px, 5vw, 80px);
+        margin-top: var(--s-12);
+      }
+      .universe__stage {
+        grid-column: 1;
+        grid-row: 1 / span 3;
+        position: sticky;
+        top: 0;
+        height: 100dvh;
+        display: grid;
+        align-content: center;
+        overflow: hidden;
+      }
+      .universe__copy {
+        grid-area: 1 / 1;
+        order: 0;
+        opacity: 0;
+        transform: translateY(16px);
+        transition:
+          opacity var(--dur-3) var(--ease-out),
+          transform var(--dur-3) var(--ease-out);
+        pointer-events: none;
+      }
+      .universe__copy[data-active] {
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+      }
+      .universe__figure {
+        grid-column: 2;
+        order: 0;
+        height: 100dvh;
+        aspect-ratio: auto;
+        margin: 0 calc(var(--gutter) * -1) 0 0;
+      }
+      .universe__figure[data-figure='0'] {
+        grid-row: 1;
+      }
+      .universe__figure[data-figure='1'] {
+        grid-row: 2;
+      }
+      .universe__figure[data-figure='2'] {
+        grid-row: 3;
+      }
+      .universe__veil {
+        display: none;
+      }
+      .universe.is-curtain .universe__veil {
+        display: block;
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        background: var(--obsidiana);
+        pointer-events: none;
+        animation: curtain 720ms var(--ease-in-out) both;
+      }
+      .universe.is-curtain.is-open .universe__veil {
+        display: none;
+      }
+    }
+
+    @keyframes curtain {
+      from {
+        clip-path: inset(0 0 0 0 round 0);
+      }
+      to {
+        clip-path: inset(0 0 100% 0 round 50vw 50vw 0 0 / 0 0 0 0);
+      }
+    }
+
+    @media (min-width: 900px) {
+      .universe__archive .archive__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 899px) {
+      .universe__figure {
+        aspect-ratio: 4 / 5;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .universe.is-curtain .universe__veil {
+        animation: none;
+        display: none;
+      }
+      .universe__copy {
+        transition: none;
+      }
+    }
+  }
+</style>

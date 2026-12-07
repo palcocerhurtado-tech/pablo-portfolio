@@ -1,0 +1,65 @@
+/* Utilidades de sección compartidas por las secciones de la Fase 2. */
+@layer components {
+  .visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .kicker {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--oro-oscuro);
+  }
+
+  [data-theme='dark'] .kicker {
+    color: var(--oro-claro);
+  }
+
+  /* Revelado al hacer scroll. Solo con movimiento activo; sin JS o con movimiento pausado todo es visible. */
+  html[data-motion='running'].js [data-reveal]:not(.is-in) {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  html[data-motion='running'].js [data-reveal] {
+    transition:
+      opacity var(--dur-3) var(--ease-out),
+      transform var(--dur-3) var(--ease-out);
+  }
+
+  html[data-motion='running'].js [data-reveal='mask']:not(.is-in) {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 100% 0);
+  }
+
+  html[data-motion='running'].js [data-reveal='mask'] {
+    transition: clip-path var(--dur-4) var(--ease-in-out);
+  }
+
+  html[data-motion='running'].js [data-reveal='mask'].is-in {
+    clip-path: inset(0 0 0 0);
+  }
+
+  /* Con el diálogo abierto, el fondo no se desplaza. */
+  html.dialog-open {
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html[data-motion='running'].js [data-reveal],
+    html[data-motion='running'].js [data-reveal='mask'] {
+      transition: none;
+    }
+  }
+}

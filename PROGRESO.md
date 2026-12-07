@@ -28,10 +28,33 @@
   - Menú móvil: se abre con el foco en el primer enlace, se cierra con Esc y devuelve el foco al botón.
 
 ### Pendientes (no son de esta fase)
-- Fase 2: galería de trabajo, Universo Archon, Cómo pienso. Aquí entrarán GSAP y Lenis.
 - Fase 3: perfil, experiencia, formación, certificaciones, contacto, pie (con el botón de pausa), 404.
 - Fase 4: inglés completo, SEO y JSON-LD, favicons y manifest reescritos, `sitemap`, axe, optimización de imágenes (AVIF/WebP por ancho), Lighthouse (`npm run lh`).
 - Fase 5: GitHub Actions y `DESPLIEGUE.md`, `README.md`.
+
+## FASE 2 · Trabajo, Universo Archon, Cómo pienso · completada, pendiente de OK
+
+### Qué hay
+- `src/components/WorkGallery.astro`: filtros con `aria-pressed` y contador anunciable, 7 tarjetas, galería anclada en escritorio (GSAP ScrollTrigger), pila vertical en móvil y sin JS.
+- `src/components/CaseDialog.astro`: un `<dialog>` por caso; foco devuelto a la tarjeta, Esc y clic en el fondo para cerrar.
+- `src/components/ProjectVisual.astro`: imagen (AVIF/WebP) o composición propia (ADV, QuantBot, tarjeta de contacto).
+- `src/components/Universe.astro`: tres identidades con texto sticky y crossfade, telón en escritorio, paralaje, archivo de símbolos de 6 logos.
+- `src/components/Method.astro`: «Cómo pienso» con cuatro `<details>` y línea de progreso.
+- Scripts: `features.ts` (orquesta), `scroll.ts` (Lenis), `work.ts`, `universe.ts`, `method.ts`, `reveal.ts`. Lo animado se monta y desmonta con el botón de pausa.
+- Textos ES y EN en `src/i18n/`. El inglés es provisional (TODO fase 4).
+
+### Comprobaciones (evidencia)
+- `npm run check`: 0 errores, 0 avisos.
+- `npm run build`: completo.
+- `node scripts/qa-fase2.mjs`: 26/26 comprobaciones OK. Cubre filtros, diálogo con foco y Esc, teclado, axe sin violaciones serias (ES y EN), consola limpia, sin peticiones externas, movimiento reducido, sin JS, movimiento pausado y móvil sin desbordes.
+- Comprobado a mano en escritorio 1280: la galería se ancla y avanza (x de 0 a -944 px al hacer scroll), el texto del Universo queda fijo mientras pasan las imágenes, la línea de «Cómo pienso» avanza.
+- `npm run shots` (con `OUT=capturas/fase2`): 8 vistas (ES/EN × 390, 768, 1280, 1920) sin incidencias salvo los avisos de GPU de la prueba.
+- Capturas en `capturas/fase2/`, incluidas `qa-*` y `seccion-*`.
+
+### Pendientes (no son de esta fase)
+- Fase 3: Sobre mí y experiencia, formación, competencias, certificaciones, contacto (cursor y botones magnéticos), pie con botón de pausa, 404.
+- Fase 4: inglés completo, SEO, JSON-LD, favicons y manifest, Lighthouse.
+- Fase 5: despliegue, `DESPLIEGUE.md`, `README.md`.
 
 ## Comandos útiles
 ```bash

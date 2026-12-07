@@ -1,4 +1,4 @@
-// Diccionario ES. Fuente: contenido/textos-web-actual-es.txt y el CV.
+// Diccionario ES. Fuente: contenido/textos-web-actual-es.txt, contenido/proyectos.json, contenido/identidades.json y el CV.
 // Cualquier texto nuevo de la web debe salir de aquí, nunca de un componente.
 export const es = {
   lang: 'es',
@@ -22,6 +22,9 @@ export const es = {
     menuClose: 'Cerrar',
     pause: 'Pausar movimiento',
     resume: 'Reanudar movimiento',
+    dialogClose: 'Cerrar el caso',
+    progress: 'Progreso de lectura',
+    newTab: 'se abre en una pestaña nueva',
   },
   nav: {
     work: 'Trabajo',
@@ -55,6 +58,220 @@ export const es = {
     role: 'FUNDADOR · ARCHON',
   },
   ticker: ['ESTRATEGIA', 'Diseño', 'INTELIGENCIA ARTIFICIAL', 'Carácter'],
+  work: {
+    kicker: '01 / TRABAJO SELECCIONADO',
+    title: 'De la idea al mundo real.',
+    lead: 'Identidades que expresan. Productos que resuelven. Sistemas que conectan.',
+    filterLabel: 'Filtrar proyectos',
+    filterAll: 'Todo',
+    filterDesign: 'Diseño & marca',
+    filterSystems: 'Producto & IA',
+    countLabel: 'PROYECTOS',
+    cta: 'Explorar proyecto ↗',
+    close: 'Cerrar',
+    footer: 'IDENTIDAD PROPIA, PRODUCTOS Y EXPERIMENTOS EN DESARROLLO.',
+    footerCta: 'EXPLORAR GITHUB ↗',
+    footerLink: 'https://github.com/palcocerhurtado-tech',
+    compose: {
+      advLabel: 'ADV ARCHON / LOCAL WORKSPACE',
+      advLine: 'Contexto. Memoria. Acción.',
+      quantLabel: 'QUANTBOT RESEARCH / PYTHON',
+      cardChips: ['Tarjeta digital', 'QR', 'vCard'],
+    },
+    projects: [
+      {
+        id: 'eqclypse',
+        numero: '01',
+        title: 'EQCLYPSE · Dato 360',
+        tagline: 'El hueco era de marca, no de producto.',
+        category: 'Estrategia · Branding · E-commerce',
+        filters: ['design', 'systems'],
+        alt: 'Campaña EQCLYPSE con botellines de vino joven en una escena nocturna',
+        description:
+          'Proyecto de prácticas de marketing para conectar el sector del vino con un público joven a través de formato, marca, lenguaje y contexto de consumo.',
+        details: [
+          ['El reto', 'Construir una propuesta de marca capaz de hacer que el vino resulte más espontáneo, contemporáneo y accesible para consumidores jóvenes.'],
+          ['Mi trabajo', 'Investigación de mercado y competencia, buyer personas, naming, posicionamiento, identidad verbal, modelo económico, distribución, estrategia digital y plan de lanzamiento.'],
+          ['La ejecución', 'Desarrollo de una web e-commerce funcional como extensión digital del concepto y preparación del proyecto para su presentación ante Dato 360.'],
+        ],
+        link: 'https://github.com/palcocerhurtado-tech/web-eqclypse',
+        linkLabel: 'Ver web EQCLYPSE en GitHub',
+      },
+      {
+        id: 'archon',
+        numero: '02',
+        title: 'Archon Consultancies',
+        tagline: 'Una visión. Todo un universo.',
+        category: 'Estrategia · Identidad · IA aplicada',
+        filters: ['design', 'systems'],
+        alt: 'Identidad Archon aplicada en mármol negro, oro y piedra',
+        description:
+          'Una marca y un laboratorio de consultoría donde conecto marketing, operaciones de e-commerce y automatización.',
+        details: [
+          ['La idea', 'Dar una forma reconocible a una propuesta que reúne criterio comercial, creatividad e inteligencia artificial.'],
+          ['El lenguaje', 'Negro, marfil y oro. Una identidad de inspiración arquitectónica que se extiende del símbolo a la presencia digital.'],
+          ['El sistema', 'Flujos de trabajo con IA aplicada a operaciones de e-commerce. Airtable, Make y n8n forman parte de las herramientas del proyecto.'],
+        ],
+        link: 'https://archonconsultancies.com',
+        linkLabel: 'Visitar Archon Consultancies',
+      },
+      {
+        id: 'atelier',
+        numero: '03',
+        title: 'Archon Atelier',
+        tagline: 'El carácter se diseña.',
+        category: 'Identidad visual · Exploración de marca',
+        filters: ['design'],
+        alt: 'Monograma de Archon Atelier en metal oscuro con reflejos dorados',
+        description:
+          'Una exploración del universo Archon a través del monograma, la tipografía y los materiales. Carácter clásico con una expresión contemporánea.',
+        details: [
+          ['El punto de partida', 'Trasladar el carácter de Archon a un lenguaje visual más cercano al diseño y a la expresión editorial.'],
+          ['Las piezas', 'Monograma, firma tipográfica y aplicaciones sobre papel y metal. Variaciones que exploran la misma identidad desde distintos materiales.'],
+          ['La dirección', 'Contraste, textura y espacio. El símbolo funciona como protagonista y la tipografía mantiene una presencia reconocible.'],
+        ],
+        link: 'https://archonconsultancies.com',
+        linkLabel: 'Explorar el universo Archon',
+      },
+      {
+        id: 'adv',
+        numero: '04',
+        title: 'ADV Archon',
+        tagline: 'Inteligencia, cerca del trabajo.',
+        category: 'Producto digital · IA local',
+        filters: ['systems'],
+        alt: '',
+        description:
+          'Un asistente de terminal para macOS que reúne memoria, contexto del sistema y conectores personales en el entorno de trabajo.',
+        details: [
+          ['La idea', 'Explorar cómo la inteligencia artificial puede acompañar el trabajo cotidiano desde un entorno local.'],
+          ['La construcción', 'Python y una memoria en SQLite, con integración de modelos Gemini y Ollama y conectores personales.'],
+          ['El enfoque', 'Un proyecto local-first orientado a reunir contexto y herramientas. El repositorio permite conocer su implementación.'],
+        ],
+        link: 'https://github.com/palcocerhurtado-tech/adv-archon',
+        linkLabel: 'Ver ADV Archon en GitHub',
+      },
+      {
+        id: 'quantbot',
+        numero: '05',
+        title: 'QuantBot',
+        tagline: 'Explorar. Probar. Medir.',
+        category: 'Python · Datos · Experimentación',
+        filters: ['systems'],
+        alt: '',
+        description:
+          'Un bot de trading algorítmico para Binance Spot: transformar reglas de estrategia en un sistema que se pueda probar.',
+        details: [
+          ['La exploración', 'Organizar señales y reglas de estrategia en un proceso programable, con una aproximación Elliott Wave Proxy.'],
+          ['Las herramientas', 'Python, la API de Binance y backtesting para estudiar el comportamiento de las estrategias.'],
+          ['El alcance', 'El proyecto incorpora gestión de riesgo y modos paper y live. Se presenta como desarrollo técnico, sin atribuirle resultados de rentabilidad.'],
+        ],
+        link: 'https://github.com/palcocerhurtado-tech/quantbot',
+        linkLabel: 'Ver QuantBot en GitHub',
+      },
+      {
+        id: 'openstudio',
+        numero: '06',
+        title: 'OpenStudio',
+        tagline: 'De un recurso visual a una producción.',
+        category: 'IA creativa · Vídeo · Producción',
+        filters: ['design', 'systems'],
+        alt: 'Firma tipográfica Archon sobre papel de textura natural',
+        description:
+          'Un proyecto para conectar la generación de recursos visuales, el vídeo y la sincronización labial dentro de un flujo de producción creativa.',
+        details: [
+          ['La idea', 'Explorar un espacio de trabajo que conecte distintas etapas de la creación audiovisual asistida por IA.'],
+          ['El proceso', 'Generación de recursos, vídeo y sincronización labial como partes de una misma cadena de producción.'],
+          ['La construcción', 'Un proyecto de experimentación creativa con Next.js, Python y Remotion. Su referencia pública es mi perfil de GitHub.'],
+        ],
+        link: 'https://github.com/palcocerhurtado-tech',
+        linkLabel: 'Explorar GitHub',
+      },
+      {
+        id: 'contactcard',
+        numero: '07',
+        title: 'Tarjeta de contacto',
+        tagline: 'Conectar, sin fricción. Tarjeta digital, QR y vCard.',
+        category: 'Web · Diseño de información',
+        filters: ['design', 'systems'],
+        alt: '',
+        description:
+          'Una presencia digital sencilla de compartir: una plantilla que reúne los datos de contacto, un código QR y una vCard.',
+        details: [
+          ['El objetivo', 'Reunir los puntos de contacto en una página clara que se pueda compartir desde cualquier dispositivo.'],
+          ['La solución', 'Una plantilla en HTML y CSS con QR y vCard para facilitar el acceso a los datos y su guardado.'],
+          ['La entrega', 'Un proyecto público pensado para adaptarse, clonarse y publicarse en GitHub Pages.'],
+        ],
+        link: 'https://github.com/palcocerhurtado-tech/tarjeta-contacto-plantilla',
+        linkLabel: 'Ver la plantilla en GitHub',
+      },
+    ],
+  },
+  universe: {
+    kicker: '02 / EL UNIVERSO ARCHON',
+    title: 'Clásico en esencia. Actual en expresión.',
+    lead: 'Negro, marfil y oro. Un lenguaje propio que conecta estructura y sensibilidad.',
+    palette: ['NEGRO', 'MARFIL', 'ORO'],
+    archiveToggle: 'VER EL ARCHIVO DE SÍMBOLOS +',
+    identities: [
+      {
+        index: '01 / 03',
+        title: 'Todo empieza con una visión.',
+        copy: 'La identidad matriz de Archon. Estrategia, creatividad y tecnología bajo una misma dirección.',
+        name: 'Archon Consultancies',
+        alt: 'Arquitectura Archon en mármol negro y oro',
+      },
+      {
+        index: '02 / 03',
+        title: 'Inteligencia con estructura.',
+        copy: 'El arco como idea de construcción. Un lenguaje visual preciso para asistentes, automatizaciones y productos digitales.',
+        name: 'Archon Intelligence',
+        alt: 'Arco y emblema Archon sobre mármol claro',
+      },
+      {
+        index: '03 / 03',
+        title: 'Archon Atelier',
+        copy: 'Tipografía, textura y contraste. Una exploración más expresiva de Archon a través del monograma y sus materiales.',
+        name: 'Archon Atelier',
+        alt: 'Monograma Archon de metal oscuro con reflejos dorados',
+      },
+    ],
+    archive: [
+      { label: 'Consultancies / composición', alt: 'Logo de Archon Consultancies' },
+      { label: 'Archon / principal', alt: 'Logo Archon principal' },
+      { label: 'Arquitectura / sólido', alt: 'Símbolo sólido Archon' },
+      { label: 'Arquitectura / contorno', alt: 'Símbolo de contorno Archon' },
+      { label: 'Archon / contorno', alt: 'Logo Archon de contorno' },
+      { label: 'Atelier / monograma', alt: 'Monograma Archon Atelier' },
+    ],
+  },
+  method: {
+    kicker: '03 / CÓMO PIENSO',
+    title: 'La forma importa. El fondo también.',
+    lead: 'Me muevo entre lo que una marca quiere decir y lo que necesita para hacerlo realidad.',
+    tag: 'Visión creativa. Lógica de sistema.',
+    tagline: 'DOS DISCIPLINAS. UNA MISMA MIRADA.',
+    photoAlt: 'Pablo Alcocer',
+    photoCaption: 'PABLO, FUERA DEL LIENZO.',
+    steps: [
+      {
+        title: 'Entender antes de diseñar.',
+        copy: 'Contexto, público y objetivo. Una conversación para identificar qué merece resolverse y qué debe comunicar el proyecto.',
+      },
+      {
+        title: 'Dar una dirección clara.',
+        copy: 'Una idea central, una jerarquía y un lenguaje visual. Definir las decisiones que harán reconocible a la marca.',
+      },
+      {
+        title: 'Construir para usar.',
+        copy: 'Prototipos, interfaces y flujos. Conectar la experiencia visible con los procesos que la hacen funcionar.',
+      },
+      {
+        title: 'Probar. Afinar. Repetir.',
+        copy: 'Revisar la claridad, el uso y los detalles. Ajustar con lo aprendido y dejar una base que pueda seguir evolucionando.',
+      },
+    ],
+  },
 };
 
 export type Dict = typeof es;

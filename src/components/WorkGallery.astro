@@ -1,0 +1,313 @@
+---
+// 01 · Trabajo seleccionado. Escritorio: galería horizontal anclada (GSAP). Móvil y tablet: pila vertical sin pin.
+// Sin JS la galería es una pila vertical legible. El comportamiento está en scripts/work.ts.
+import ProjectVisual from './ProjectVisual.astro';
+import CaseDialog from './CaseDialog.astro';
+import type { Dict } from '../i18n/es';
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+const total = t.work.projects.length;
+const countFor = (f: string) => t.work.projects.filter((p) => p.filters.includes(f)).length;
+const filters = [
+  { key: 'all', label: t.work.filterAll, count: total },
+  { key: 'design', label: t.work.filterDesign, count: countFor('design') },
+  { key: 'systems', label: t.work.filterSystems, count: countFor('systems') },
+];
+---
+
+<section class="work" id="trabajos" data-theme="light" aria-labelledby="work-title" data-work>
+  <div class="container work__head">
+    <p class="kicker mono" data-reveal>{t.work.kicker}</p>
+    <h2 id="work-title" class="work__title" data-reveal>{t.work.title}</h2>
+    <p class="work__lead" data-reveal>{t.work.lead}</p>
+  </div>
+
+  <div class="container work__bar">
+    <div class="filters" role="group" aria-label={t.work.filterLabel}>
+      {
+        filters.map((f) => (
+          <button type="button" class="chip" aria-pressed={f.key === 'all' ? 'true' : 'false'} data-filter={f.key}>
+            {f.label} <span class="mono">({String(f.count).padStart(2, '0')})</span>
+          </button>
+        ))
+      }
+    </div>
+    <p class="work__count mono" data-count data-label={t.work.countLabel} aria-live="polite">
+      {String(total).padStart(2, '0')} {t.work.countLabel}
+    </p>
+  </div>
+
+  <div class="work__pin" data-pin>
+    <div class="work__viewport">
+      <ol class="work__track" data-track>
+        {
+          t.work.projects.map((p) => (
+            <li
+              class={`work__item${p.id === 'eqclypse' ? ' work__item--feature' : ''}`}
+              data-filters={p.filters.join(' ')}
+              data-id={p.id}
+            >
+              <article class={`card${p.id === 'eqclypse' ? ' card--feature' : ''}`}>
+                <div class="card__media" aria-hidden="true">
+                  <ProjectVisual t={t} id={p.id} sizes="(min-width: 900px) 46vw, 92vw" />
+                </div>
+                <div class="card__body">
+                  <p class="card__meta mono">
+                    <span>{p.numero}</span>
+                    <span>{p.category}</span>
+                  </p>
+                  <h3 class="card__title">
+                    <button
+                      type="button"
+                      class="card__open"
+                      data-open={p.id}
+                      aria-haspopup="dialog"
+                      aria-controls={`case-${p.id}`}
+                    >
+                      {p.title}
+                      <span class="card__cta mono">{t.work.cta}</span>
+                    </button>
+                  </h3>
+                  <p class="card__tagline">{p.tagline}</p>
+                </div>
+              </article>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+    <div class="work__progress" aria-hidden="true"><span data-progress></span></div>
+  </div>
+
+  <div class="container work__foot">
+    <p class="mono">{t.work.footer}</p>
+    <a class="btn btn--ghost" href={t.work.footerLink} target="_blank" rel="noopener noreferrer">
+      {t.work.footerCta}<span class="visually-hidden"> ({t.a11y.newTab})</span>
+    </a>
+  </div>
+
+  <CaseDialog t={t} />
+</section>
+
+<style>
+  @layer components {
+    .work {
+      padding-block: var(--section-y);
+      background: var(--marmol);
+      color: var(--obsidiana);
+    }
+    .work__head {
+      display: grid;
+      gap: var(--s-4);
+      max-width: 880px;
+    }
+    .work__title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(2.6rem, 6vw, 5.6rem);
+      line-height: 1;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+    .work__lead {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 60ch;
+    }
+    .work__bar {
+      margin-top: var(--s-8);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--s-4);
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--s-3);
+    }
+    .chip {
+      min-height: 44px;
+      padding: 0 16px;
+      border: 1px solid var(--obsidiana);
+      background: transparent;
+      color: var(--obsidiana);
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+      transition:
+        background var(--dur-2) var(--ease-out),
+        color var(--dur-2) var(--ease-out);
+    }
+    .chip:hover {
+      background: rgb(11 11 11 / 0.06);
+    }
+    .chip[aria-pressed='true'] {
+      background: var(--obsidiana);
+      color: var(--marmol);
+    }
+    .work__count {
+      margin: 0;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    /* Vertical (móvil, tablet, sin JS): pila de tarjetas. */
+    .work__pin {
+      margin-top: var(--s-8);
+    }
+    .work__viewport {
+      width: 100%;
+    }
+    .work__track {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--s-8);
+    }
+    .work__item[hidden] {
+      display: none;
+    }
+    .work__progress {
+      display: none;
+    }
+
+    .card {
+      display: grid;
+      gap: var(--s-4);
+      container-type: inline-size;
+    }
+    .card__media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--obsidiana);
+    }
+    .card--feature .card__media {
+      aspect-ratio: 3 / 4;
+    }
+    .card__meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--s-3);
+      margin: 0;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+    .card__title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+      line-height: 1.05;
+      font-weight: 500;
+    }
+    .card__open {
+      all: unset;
+      cursor: pointer;
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--s-3);
+      border-bottom: 1px solid transparent;
+    }
+    .card__open:hover,
+    .card__open:focus-visible {
+      border-bottom-color: var(--oro-oscuro);
+    }
+    .card__open:focus-visible {
+      outline: 2px solid var(--oro-oscuro);
+      outline-offset: 4px;
+    }
+    .card__cta {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--oro-oscuro);
+    }
+    .card__tagline {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .work__foot {
+      margin-top: var(--s-10);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--s-4);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+    }
+    .work__foot p {
+      margin: 0;
+    }
+
+    /* Escritorio con JS: galería horizontal anclada (la clase .is-pinned la pone scripts/work.ts). */
+    @media (min-width: 900px) {
+      .work.is-pinned .work__pin {
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        margin-top: var(--s-6);
+        overflow: hidden;
+      }
+      .work.is-pinned .work__viewport {
+        overflow: visible;
+      }
+      .work.is-pinned .work__track {
+        position: relative;
+        display: flex;
+        width: max-content;
+        gap: clamp(32px, 4vw, 64px);
+        padding-inline: var(--gutter);
+        will-change: transform;
+      }
+      .work.is-pinned .work__item {
+        width: clamp(360px, 40vw, 560px);
+      }
+      .work.is-pinned .work__item--feature {
+        width: clamp(440px, 50vw, 680px);
+      }
+      .work.is-pinned .work__item[hidden] {
+        display: none;
+      }
+      .work.is-pinned .work__progress {
+        display: block;
+        margin: var(--s-6) var(--gutter) 0;
+        height: 2px;
+        background: var(--linea);
+        position: relative;
+        overflow: hidden;
+      }
+      .work.is-pinned .work__progress span {
+        position: absolute;
+        inset: 0;
+        background: var(--oro);
+        transform-origin: left center;
+        transform: scaleX(0);
+      }
+    }
+
+    @media (min-width: 900px) {
+      .work.is-pinned .card__media {
+        aspect-ratio: auto;
+        height: min(60dvh, 540px);
+      }
+      .work.is-pinned .card--feature .card__media {
+        height: min(62dvh, 580px);
+      }
+    }
+  }
+</style>

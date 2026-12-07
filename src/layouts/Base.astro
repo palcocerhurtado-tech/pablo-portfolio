@@ -74,5 +74,9 @@ const isEn = t.lang === 'en';
     <main id="contenido">
       <slot />
     </main>
+    <script>
+      import { initFeatures } from '../scripts/features';
+      initFeatures();
+    </script>
   </body>
 </html>

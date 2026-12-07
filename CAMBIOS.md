@@ -30,3 +30,30 @@ Decisiones tomadas, desviaciones del prompt y pendientes de Pablo. Se actualiza 
 
 - `scripts/contrast.mjs` marca que **dorado oscuro `#7C6336` sobre marfil-2 `#E9E3D9` da 4,45:1**, por debajo de 4,5:1. Regla para las fases siguientes: no usar el dorado oscuro como texto pequeño sobre marfil-2. Solo a partir de 24 px, o sobre marfil.
 - El dorado `#A8884B` sobre marfil da 2,96:1: no se usa como texto, solo como línea, fondo de botón o texto grande con obsidiana.
+
+## Decisiones de la Fase 2
+
+- **Dependencias nuevas:** `gsap` 3.15.1 (ScrollTrigger y Flip), `lenis` 1.3.30 y, como devDependency, `@axe-core/playwright` 4.14.1 para la revisión de accesibilidad de `scripts/qa-fase2.mjs`.
+- **Imágenes retiradas o recortadas por contenido no verificado:**
+  - EQCLYPSE: se recorta el bloque inferior de la imagen. Contenía dos frases («Para quien quiere brindar sin montar un ritual.» y «El formato que entra directo en la noche.») que no están en tus fuentes. Si quieres esas frases, confírmamelo y las restauro.
+  - OpenStudio: la imagen `atelier-paper` lleva la errata «ATELIER CLASIC FOR THE MODERN WORLD». Se recorta para dejar solo ARCHON.
+  - Tarjeta de contacto (07): la imagen SVG de la fuente lleva textos que no están en las fuentes («CONEXIONES CON CARÁCTER», «Una conversación empieza aquí.»). Se sustituye por una composición HTML con solo textos verificados.
+- **Composiciones sin datos:** ADV Archon es una ventana de terminal con «Contexto. Memoria. Acción.». QuantBot son velas decorativas en SVG, sin cifras ni resultados. Ninguna de las dos muestra datos reales.
+- **Galería:** en escritorio con movimiento activo se ancla con GSAP y avanza en horizontal al hacer scroll. En móvil y tablet es una pila vertical. Sin JavaScript también es una pila vertical. El foco por teclado lleva el scroll a la tarjeta enfocada.
+- **Filtros:** los proyectos no cambian de orden; al filtrar se ocultan o muestran con FLIP (GSAP Flip). El contador se anuncia con `aria-live`.
+- **Diálogo del caso:** `<dialog>` nativo con `showModal()`, foco devuelto a la tarjeta, Esc y clic en el fondo para cerrar, scroll del fondo bloqueado. La transición es un fundido con desplazamiento, no una transición de imagen compartida (simplificación por rendimiento; ver la sección de rendimiento).
+- **Universo Archon:** el texto activo cambia por crossfade según la identidad centrada. El telón (arco que se levanta al entrar, ≤ 720 ms) solo se activa en escritorio con movimiento activo. El logo de Consultancies es la versión v2 (estrella), no el «A.C.» antiguo. El logo de Intelligence se muestra sobre una pastilla de mármol para conservar la clave dorada; invertirlo la volvía azul.
+- **Cómo pienso:** los cuatro pasos son `<details>` accesibles. El primero está abierto al cargar; el resto se abre manualmente. La línea dorada avanza con el scroll. No se abren los pasos automáticamente al llegar a ellos (simplificación).
+- **Pendientes de Fase 3 (no entran en Fase 2):** cursor personalizado y botones magnéticos (se usarán en el contacto), puntero de la tarjeta, sección Sobre mí y experiencia.
+- **Movimiento pausado y reducido:** Lenis, el anclaje de la galería, el telón, el paralaje y los revelados se desmontan y se reconstruyen al cambiar el botón de pausa. Con movimiento pausado o reducido todo el contenido queda visible y estático.
+
+## Rendimiento medido (Fase 2)
+
+- JavaScript inicial: 66,8 KB gzip (presupuesto 110 KB).
+- CSS: 7,8 KB gzip (presupuesto 40 KB).
+- WebGL del hero: sigue en su fragmento diferido (2,5 KB gzip).
+
+## Pendientes de Pablo (Fase 2)
+
+- ¿Mantengo la foto `pablo-about` en «Cómo pienso»? Por ahora está ahí según el prompt; decide si la sustituyes por una foto profesional (ver también la primera decisión de la Fase 1).
+- Frases de EQCLYPSE: ¿son tuyas? Si lo son, restauro el texto de la imagen en lugar del recorte.

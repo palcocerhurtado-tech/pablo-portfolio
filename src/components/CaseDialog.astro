@@ -1,0 +1,168 @@
+---
+// Caso ampliado: un <dialog> por proyecto. El JS (scripts/work.ts) lo abre desde su tarjeta.
+import ProjectVisual from './ProjectVisual.astro';
+import type { Dict } from '../i18n/es';
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+---
+
+{
+  t.work.projects.map((p) => (
+    <dialog class="case" id={`case-${p.id}`} aria-labelledby={`case-${p.id}-title`} data-case={p.id}>
+      <div class="case__inner">
+        <button type="button" class="case__close" data-close aria-label={t.a11y.dialogClose}>
+          <span aria-hidden="true">×</span>
+        </button>
+        <div class="case__media">
+          <ProjectVisual t={t} id={p.id} sizes="(min-width: 900px) 44vw, 92vw" />
+        </div>
+        <div class="case__body">
+          <p class="case__meta mono">
+            {p.numero} · {p.category}
+          </p>
+          <h3 class="case__title" id={`case-${p.id}-title`}>
+            {p.title}
+          </h3>
+          <p class="case__desc">{p.description}</p>
+          <dl class="case__details">
+            {p.details.map(([term, desc]) => (
+              <div>
+                <dt class="mono">{term}</dt>
+                <dd>{desc}</dd>
+              </div>
+            ))}
+          </dl>
+          <a class="btn btn--ghost case__link" href={p.link} target="_blank" rel="noopener noreferrer">
+            {p.linkLabel} ↗<span class="visually-hidden"> ({t.a11y.newTab})</span>
+          </a>
+        </div>
+      </div>
+    </dialog>
+  ))
+}
+
+<style>
+  @layer components {
+    .case {
+      width: min(1200px, calc(100% - 32px));
+      max-height: calc(100dvh - 32px);
+      padding: 0;
+      border: 0;
+      background: var(--marmol);
+      color: var(--obsidiana);
+      overflow: auto;
+    }
+    .case::backdrop {
+      background: rgb(11 11 11 / 0.82);
+    }
+    .case[open] {
+      animation: case-in var(--dur-3) var(--ease-out) both;
+    }
+    @keyframes case-in {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .case__inner {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+    .case__close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--obsidiana);
+      background: var(--marmol);
+      color: var(--obsidiana);
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .case__close:hover {
+      background: var(--obsidiana);
+      color: var(--marmol);
+    }
+    .case__media {
+      aspect-ratio: 4 / 3;
+      min-height: 0;
+    }
+    .case__body {
+      padding: clamp(24px, 4vw, 48px);
+      display: grid;
+      gap: var(--s-5);
+      align-content: start;
+    }
+    .case__meta {
+      margin: 0;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+    .case__title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1;
+      font-weight: 500;
+    }
+    .case__desc {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.65;
+    }
+    .case__details {
+      margin: 0;
+      display: grid;
+      gap: var(--s-4);
+    }
+    .case__details > div {
+      display: grid;
+      gap: 6px;
+      border-top: 1px solid var(--linea);
+      padding-top: var(--s-3);
+    }
+    .case__details dt {
+      margin: 0;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+    .case__details dd {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .case__link {
+      justify-self: start;
+    }
+
+    @media (min-width: 900px) {
+      .case__inner {
+        grid-template-columns: 1fr 1fr;
+      }
+      .case__media {
+        aspect-ratio: auto;
+        min-height: 520px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .case[open] {
+        animation: none;
+      }
+    }
+  }
+</style>
