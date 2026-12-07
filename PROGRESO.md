@@ -6,7 +6,7 @@
 ## FASE 1 · Proyecto, sistema de diseño, cabecera, preloader, hero WebGL · completada, pendiente de OK
 
 ### Qué hay
-- Proyecto Astro 5.18.2 (`astro.config.mjs`: `output: 'static'`, `trailingSlash: 'always'`, i18n ES por defecto en `/`, EN en `/en/`).
+- Proyecto Astro 7.4.14 (`astro.config.mjs`: `output: 'static'`, `trailingSlash: 'always'`, i18n ES por defecto en `/`, EN en `/en/`).
 - `src/layouts/Base.astro`: `<head>` completo (title, description, canonical, hreflang es/en/x-default, Open Graph, favicons, manifest). Estado inicial antes del primer pintado (movimiento, intro) en un script inline; sin JS, todo el contenido sigue visible.
 - Cabecera con logo monograma (`-claro` sobre oscuro, `-oscuro` sobre claro según la sección), navegación, selector ES | EN, pausa de movimiento (persistente), menú móvil accesible, barra de progreso.
 - Preloader: una vez por sesión, saltable, máximo 1,9 s; se omite con movimiento reducido, con `?intro=0` y si ya se vio.

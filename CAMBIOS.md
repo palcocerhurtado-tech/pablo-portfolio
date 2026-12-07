@@ -4,7 +4,7 @@ Decisiones tomadas, desviaciones del prompt y pendientes de Pablo. Se actualiza 
 
 ## Decisiones de la Fase 1
 
-- **Astro 5.18.2** (lo que pide el prompt). `npm audit` marca una vulnerabilidad crítica en Astro 5 y propone saltar a Astro 7 (cambio de versión mayor). Este sitio no usa `define:vars` ni server islands, que son las funciones afectadas; aun así, la decisión de migrar queda pendiente (ver abajo).
+- **Astro 7.4.14** (migrado tras la Fase 2, a petición de Pablo). Antes se usaba Astro 5.18.2, que tenía una vulnerabilidad crítica. Ver «Migración a Astro 7» abajo.
 - **TypeScript 5.x**, no 7: `@astrojs/check` no admite TypeScript 7.
 - **Fuentes:** Cormorant Variable, Inter Variable e IBM Plex Mono 400/500, autoalojadas con Fontsource. Se usa el archivo `wght.css` de cada familia (todos los subconjuntos con `unicode-range`); el navegador solo descarga los necesarios.
 - **Preloader:** solo CSS y un temporizador de 1,9 s como máximo. No usa GSAP todavía: se añadirá en la Fase 2, cuando haga falta el pin de la galería.
@@ -24,7 +24,7 @@ Decisiones tomadas, desviaciones del prompt y pendientes de Pablo. Se actualiza 
 7. **Logo de Consultancies:** se usa la versión v2 del kit (estrella dorada). La web antigua usa el «A.C.» negro, que no se publica.
 8. **Pieza EQCLYPSE:** la imagen trae dos frases («Para quien quiere brindar sin montar un ritual.» y «El formato que entra directo en la noche.») que no están en tus fuentes. Confirmar que son tuyas.
 9. **Errata «CLASIC»:** `wordmark-ARCHON-atelier.png` y `atelier-paper.webp` llevan «ATELIER CLASIC FOR THE MODERN WORLD». Se recortarán a la palabra ARCHON en la fase que las use (Atelier y OpenStudio).
-10. **Astro 7:** migrar o quedarse en 5.x (ver la primera decisión).
+10. **Astro 7:** resuelto. Migrado a 7.4.14 y auditoría sin vulnerabilidades.
 
 ## Restricciones de contraste detectadas
 
@@ -57,3 +57,13 @@ Decisiones tomadas, desviaciones del prompt y pendientes de Pablo. Se actualiza 
 
 - ¿Mantengo la foto `pablo-about` en «Cómo pienso»? Por ahora está ahí según el prompt; decide si la sustituyes por una foto profesional (ver también la primera decisión de la Fase 1).
 - Frases de EQCLYPSE: ¿son tuyas? Si lo son, restauro el texto de la imagen en lugar del recorte.
+
+
+## Migración a Astro 7 (antes de la Fase 3)
+
+- **Versión:** astro 7.4.14 (antes 5.18.2). Motivo: `npm audit` marcaba una vulnerabilidad crítica en Astro 5 y otras tres de dependencias (sharp, zod, esbuild); todas se resuelven con Astro 7.
+- **Resultado:** `npm audit` sin vulnerabilidades. `npm run check` sin errores ni avisos. `npm run build` completo.
+- **Comprobación de comportamiento:** `node scripts/qa-fase2.mjs` 26/26. La galería anclada, el telón y las capturas se comprobaron de nuevo: sin cambios visibles.
+- **Peso:** 64,8 KB de JavaScript gzip y 7,8 KB de CSS, dentro de presupuesto.
+- **Requisito:** Node 22.23 o superior (`engines` de Astro 7). El equipo donde se ha probado tiene Node 24.15, que cumple.
+- **Cambios de código:** ninguno fue necesario. Solo se corrigió una advertencia de TypeScript en `scripts/qa-fase2.mjs`.

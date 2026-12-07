@@ -130,7 +130,7 @@ const newPage = async (opts = {}) => {
 
 // 4. Movimiento pausado (preferencia guardada): sin pin, con contenido visible.
 {
-  const { ctx, page, issues } = await newPage({ viewport: { width: 1280, height: 800 } });
+  const { ctx, page } = await newPage({ viewport: { width: 1280, height: 800 } });
   await page.goto(`${BASE}/`, { waitUntil: 'load' });
   await page.evaluate(() => {
     localStorage.setItem('archon-motion', 'paused');
