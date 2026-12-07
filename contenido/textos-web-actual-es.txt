@@ -1,0 +1,293 @@
+# Texto íntegro de la web actual (extraído de index.html, orden de aparición)
+# Es la fuente de verdad de los textos. Los datos de las fichas de proyecto están en proyectos.json
+
+[LINK #contenido] Saltar al contenido 
+
+ [LINK #inicio] PABLO ALCOCER . MARKETING, BRANDING & IA 
+
+ [LINK #trabajos] Trabajo 07 [LINK #estudio] Universo Archon [LINK #perfil] Sobre mí [LINK #certificaciones] Certificaciones [LINK #contacto] Hablemos ↗ 
+
+ PORTFOLIO SELECCIONADO — 2026 ZARAGOZA, ES 
+
+ CREATIVIDAD QUE TOMA FORMA
+
+### Ideas con carácter. Sistemas con criterio. 
+ Soy Pablo Alcocer. Conecto investigación, branding, marketing e inteligencia artificial para convertir ideas en marcas, sistemas y proyectos que se pueden ejecutar.
+
+ [LINK #trabajos] Explorar mi trabajo ↘ 
+
+ FIG. 01 / EL AUTOR 
+ [IMG assets/pablo-hero.webp | alt: Pablo Alcocer Hurtado] 
+
+ [IMG assets/atelier-monogram.png | alt: ] ARCHON ATELIER 
+
+ Pablo Alcocer Hurtado FUNDADOR · ARCHON 
+
+ + Una mirada creativa. Una mentalidad de sistema.
+
+ ESTRATEGIA / BRANDING / AUTOMATIZACIÓN / IA APLICADA [LINK #trabajos] DESLIZA PARA DESCUBRIR ↓ 
+
+ ESTRATEGIA ✳ Diseño ✳ INTELIGENCIA ARTIFICIAL ✳ Carácter ✳ ESTRATEGIA ✳ Diseño ✳ INTELIGENCIA ARTIFICIAL ✳ Carácter ✳ 
+
+ 01 / TRABAJO SELECCIONADO
+
+### De la idea al mundo real. 
+ Identidades que expresan. Productos que resuelven. Sistemas que conectan.
+
+ Todo 07 Diseño & marca Producto & IA 
+ 07 PROYECTOS 
+
+ [IMG assets/eqclypse-case.webp | alt: Campaña EQCLYPSE: vino joven en botellín de 33 cl] ESTRATEGIA / BRANDING / E-COMMERCE ↗ 
+
+### EQCLYPSE · Dato 360 El hueco era de marca, no de producto.
+
+ 01 
+
+ [IMG assets/archon-temple-dark.webp | alt: Identidad Archon aplicada en mármol negro, oro y piedra] MARCA / ESTRATEGIA / WEB ↗ 
+
+### Archon Consultancies Una visión. Todo un universo.
+
+ 02 
+
+ [IMG assets/atelier-metal.webp | alt: Monograma de Archon Atelier en metal oscuro con reflejos dorados] DIRECCIÓN VISUAL / IDENTIDAD ↗ 
+
+### Archon Atelier El carácter se diseña.
+
+ 03 
+
+ ADV ARCHON / LOCAL WORKSPACE [IMG assets/adv-archon-vertical-outline.png | alt: ] Contexto. Memoria. Acción. IA DENTRO DE TU ENTORNO PRODUCTO / IA LOCAL ↗ 
+
+### ADV Archon Inteligencia, cerca del trabajo.
+
+ 04 
+
+ QUANTBOT RESEARCH / PYTHON 
+ [IMG assets/quantbot-archon-bot-mark.png | alt: ] 
+
+ De la intuición al método. DATOS / EXPERIMENTACIÓN ↗ 
+
+### QuantBot Explorar. Probar. Medir.
+
+ 05 
+
+ ◉ 06 / LABORATORIO CREATIVO 
+
+### OpenStudio De un recurso visual a una producción.
+ ↗ 
+
+ ↗ 07 / DISEÑO DE INFORMACIÓN 
+
+### Conectar, sin fricción. Tarjeta digital, QR y vCard.
+ ↗ 
+
+ IDENTIDAD PROPIA, PRODUCTOS Y EXPERIMENTOS EN DESARROLLO. [LINK https://github.com/palcocerhurtado-tech] EXPLORAR GITHUB ↗ 
+
+ 02 / EL UNIVERSO ARCHON
+
+### Clásico en esencia. Actual en expresión. 
+ Negro, marfil y oro. Un lenguaje propio que conecta estructura y sensibilidad.
+
+ 01 Consultancies 02 Intelligence 03 Atelier 
+
+ [IMG assets/archon-temple-dark.webp | alt: Universo visual Archon Consultancies] 
+ SISTEMA DE IDENTIDAD 01 / 03 
+ [IMG assets/consultancies-original.png | alt: Logo de Archon Consultancies] 
+
+### Todo empieza con una visión. La identidad matriz de Archon. Estrategia, creatividad y tecnología bajo una misma dirección.
+
+ NEGRO MARFIL ORO 
+
+ VER EL ARCHIVO DE SÍMBOLOS + 
+ [IMG assets/consultancies-lockup.png | alt: Composición Archon Consultancies] Consultancies / composición [IMG assets/archon-primary.png | alt: Logo Archon principal] Archon / principal [IMG assets/archon-symbol.png | alt: Símbolo sólido Archon] Arquitectura / sólido [IMG assets/archon-outline.png | alt: Símbolo de contorno Archon] Arquitectura / contorno [IMG assets/archon-outline-wordmark.png | alt: Logo Archon de contorno] Archon / contorno [IMG assets/atelier-monogram.png | alt: Monograma Archon Atelier] Atelier / monograma 
+
+ 03 / CÓMO PIENSO
+
+### La forma importa. El fondo también. 
+ Me muevo entre lo que una marca quiere decir y lo que necesita para hacerlo realidad.
+
+ [IMG assets/archon-outline.png | alt: ] Visión creativa. Lógica de sistema. 
+ DOS DISCIPLINAS. UNA MISMA MIRADA. 
+ 01 
+
+### Entender antes de diseñar. + 
+ Contexto, público y objetivo. Una conversación para identificar qué merece resolverse y qué debe comunicar el proyecto.
+
+ 02 
+
+### Dar una dirección clara. + 
+ Una idea central, una jerarquía y un lenguaje visual. Definir las decisiones que harán reconocible a la marca.
+
+ 03 
+
+### Construir para usar. + 
+ Prototipos, interfaces y flujos. Conectar la experiencia visible con los procesos que la hacen funcionar.
+
+ 04 
+
+### Probar. Afinar. Repetir. + 
+ Revisar la claridad, el uso y los detalles. Ajustar con lo aprendido y dejar una base que pueda seguir evolucionando.
+
+ [IMG assets/pablo-about.webp | alt: Pablo Alcocer] PABLO, FUERA DEL LIENZO. ↗ 
+
+ 04 / DETRÁS DEL TRABAJO
+
+### Curiosidad como motor. Diseño, tecnología y una forma práctica de resolver problemas.
+ Soy Pablo Alcocer Hurtado. Desde Zaragoza, conecto estrategia de marca, marketing, automatización e inteligencia artificial. En Archon desarrollo proyectos digitales propios y, durante mis prácticas con Dato 360, llevé la estrategia de EQCLYPSE desde la investigación hasta el plan de lanzamiento y su web e-commerce.
+ Compagino el segundo curso del Grado Superior en Marketing y Publicidad, en Montessori Zaragoza, con proyectos propios de marketing, branding e IA aplicada. Mi experiencia también pasa por la estrategia de marca, la revisión documental, la atención al público y la gestión operativa.
+ Me definen la curiosidad, el pensamiento crítico y la atención al detalle. Trabajo con IA generativa y prompt engineering, y me adapto con rapidez a nuevas herramientas y contextos.
+ [LINK https://linkedin.com/in/pablo-alcocer-hurtado-a0bb573b6] LinkedIn ↗ [LINK https://github.com/palcocerhurtado-tech] GitHub ↗ [LINK https://archonconsultancies.com] Archon ↗ 
+
+ EXPERIENCIA
+
+### Del trato con personas al trabajo con sistemas. Criterio analítico, comunicación profesional y experiencia en entornos con ritmo y responsabilidad.
+
+ PRÁCTICAS · 2026 
+
+### Dato 360 Estrategia de marketing · Proyecto EQCLYPSE + 
+ Proyecto de prácticas de 1.º centrado en crear una propuesta de marca para acercar el vino al público joven.
+ Investigación de mercado y competencia, buyer personas, naming y posicionamiento.
+ Identidad verbal, modelo económico, distribución, comunicación digital y plan de lanzamiento.
+ Desarrollo de una web e-commerce como extensión digital del proyecto.
+
+ ACTUALIDAD 
+
+### Archon Consultancies Fundador · proyecto empresarial y laboratorio digital + 
+ Proyecto propio donde conecto marketing, identidad, automatización e IA aplicada.
+ Desarrollo de proyectos y sistemas digitales orientados a necesidades reales.
+ Exploración de nuevos usos de la IA en marketing, operaciones y producto.
+ Construcción de presencia de marca, web y prototipos.
+
+ MAY.–JUN. 2026 
+
+### Cegos España Baremación de oposiciones públicas + 
+ Revisión y baremación de documentación en un proceso de selección pública.
+ Validación de títulos, experiencia y criterios de baremación.
+ Asignación de puntuaciones con confidencialidad, rigor y trazabilidad.
+ Supervisión de baremaciones, detección de errores y apoyo al equipo.
+
+ VERANOS 2023–2026 · MOLINA DE ARAGÓN 
+
+### Almacenes Manuel Martínez S.A. Atención al cliente · Operaciones · Almacén + 
+ Experiencia estival recurrente durante cuatro años en entorno comercial y logístico.
+ Atención directa al público, reposición, descarga, control y organización de stock.
+ Manejo de carretilla elevadora y apoyo operativo en campañas de alta actividad.
+ Certificado de manipulador de alimentos.
+
+ FINALES DE 2025 
+
+### ZC Publicidad Digital Colaboración digital + 
+ Colaboración puntual en proyectos digitales y de comunicación.
+
+ FORMACIÓN & IDIOMAS
+
+### Una base que sigue creciendo. 
+ ACTUALIDAD / 2.º CURSO 
+
+### Marketing y Publicidad CFGS · Montessori Zaragoza Finalización prevista: marzo de 2027
+
+ TÍTULO OBTENIDO / 2022 
+
+### Ciencias Sociales Bachillerato IES Molina de Aragón
+
+ 2019–2020 
+
+### Halifax, Canadá Estancia académica Halifax High School · uso fluido del inglés
+
+ IDIOMAS Español Nativo 
+ Inglés Avanzado / uso fluido · sin certificación oficial
+
+ COMPETENCIAS & HERRAMIENTAS
+
+### Recursos para dar el siguiente paso. 
+ 01 / CREATIVIDAD & MARKETING 
+
+### Comunicar con intención. Identidad de marca, marketing digital, creatividad y comunicación, con conocimientos de administración y dirección de empresas (ADE).
+ Photoshop
+ Illustrator
+ Canva
+ Google Ads
+ Meta Ads
+ GA4
+
+ 02 / TECNOLOGÍA & IA 
+
+### Conectar ideas y procesos. IA generativa, prompt engineering, automatización, análisis de información y resolución de problemas.
+ Claude
+ Python
+ Make
+ n8n
+ APIs
+ Producto digital
+
+ 03 / ANÁLISIS & OPERACIONES 
+
+### Trabajar con rigor. Revisión documental y de currículums, validación de títulos, baremación, control de stock y logística.
+ Word
+ Excel
+ PowerPoint
+ Correo electrónico
+ Ofimática avanzada
+
+ 04 / PERSONAS & EQUIPOS 
+
+### Estar a la altura del contexto. Trato cercano, comunicación efectiva, ventas y atención al público. Responsabilidad, puntualidad, paciencia y trabajo en equipo.
+ Pensamiento crítico
+ Atención al detalle
+ Adaptación
+ Orientación al servicio
+
+ PRÓXIMO PASO Prácticas curriculares disponibles desde marzo de 2027 · aproximadamente 375 h. Interés en IA y automatización, branding, contenido y redes sociales, marketing digital, e-commerce, diseño, SEO/SEM, publicidad, investigación, estrategia y área comercial.
+
+ 05 / CERTIFICACIONES
+
+### Aprender. Aplicar. Evolucionar. 
+ Mi formación en Claude, herramientas de trabajo con IA y sistemas de agentes.
+
+ 01 CERTIFICATE OF COMPLETION 
+
+### Claude code 101 
+ Desarrollo con IA ✳ 
+
+ 02 CERTIFICATE OF COMPLETION 
+
+### Introduction to Claude Cowork 
+ Trabajo asistido por IA ✳ 
+
+ 03 CERTIFICATE OF COMPLETION 
+
+### Claude 101 
+ Fundamentos ✳ 
+
+ 04 CERTIFICATE OF COMPLETION 
+
+### Introduction to subagents 
+ Sistemas de agentes ✳ 
+
+ 05 FORMACIÓN EN IA 
+
+### Claude in Amazon Bedrock 
+ Integración en la nube ✳ 
+
+[LINK https://www.linkedin.com/in/pablo-alcocer-hurtado-a0bb573b6] Ver mi perfil profesional en LinkedIn ↗ 
+
+ 06 / LA SIGUIENTE IDEA ZARAGOZA · ESPAÑA 
+
+### Hagamos algo que importe. [LINK mailto:archon.consultancies@hotmail.com] ↗ HABLEMOS 
+ CONTACTO CORPORATIVO
+[LINK mailto:archon.consultancies@hotmail.com] archon.consultancies@hotmail.com Copiar correo corporativo ↗ 
+ [LINK https://archonconsultancies.com] WEB CORPORATIVA archonconsultancies.com ↗ [LINK mailto:palcocerhurtado@gmail.com] CORREO PERSONAL palcocerhurtado@gmail.com ↗ [LINK tel:+34693500740] TELÉFONO +34 693 500 740 ↗ 
+
+ Una identidad, un producto o una idea que todavía no sabes cómo explicar. Podemos empezar por ahí.
+
+ ¿Tienes una idea? Prepara tu mensaje aquí. + 
+ ¿Qué quieres construir? Una identidad o proyecto de diseño Una web o producto digital Una automatización o proyecto de IA Una colaboración Cuéntame un poco más Preparar email ↗ Se abrirá tu aplicación de correo. El mensaje lo envías tú.
+
+ Abrir el mensaje en mi correo ↗ 
+
+ [LINK https://archonconsultancies.com] [IMG assets/consultancies-original.png | alt: Archon Consultancies] © 2026 PABLO ALCOCER HURTADO · V.I.T.R.I.O.L. Pausar movimiento [LINK #inicio] VOLVER ARRIBA ↑ 
+
+ × [IMG assets/archon-temple-dark.webp | alt: ] 
+
+### 
+
+ Explorar proyecto ↗

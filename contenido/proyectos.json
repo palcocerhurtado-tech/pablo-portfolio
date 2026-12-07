@@ -1,0 +1,209 @@
+{
+  "_nota": "Orden de aparición en la web actual. filters: categorías de filtro (design = Diseño & marca, systems = Producto & IA). Los 5 primeros son tarjetas grandes; openstudio y contactcard eran filas compactas (06 Laboratorio creativo, 07 Diseño de información). Las rutas de imagen son relativas a referencia/codigo-actual/.",
+  "filtros": {
+    "design": "Diseño & marca",
+    "systems": "Producto & IA"
+  },
+  "proyectos": [
+    {
+      "title": "EQCLYPSE · Dato 360",
+      "category": "Estrategia · Branding · E-commerce",
+      "description": "Proyecto de prácticas de marketing para conectar el sector del vino con un público joven a través de formato, marca, lenguaje y contexto de consumo.",
+      "image": "assets/eqclypse-case.webp",
+      "alt": "Campaña EQCLYPSE con botellines de vino joven en una escena nocturna",
+      "details": [
+        [
+          "El reto",
+          "Construir una propuesta de marca capaz de hacer que el vino resulte más espontáneo, contemporáneo y accesible para consumidores jóvenes."
+        ],
+        [
+          "Mi trabajo",
+          "Investigación de mercado y competencia, buyer personas, naming, posicionamiento, identidad verbal, modelo económico, distribución, estrategia digital y plan de lanzamiento."
+        ],
+        [
+          "La ejecución",
+          "Desarrollo de una web e-commerce funcional como extensión digital del concepto y preparación del proyecto para su presentación ante Dato 360."
+        ]
+      ],
+      "link": "https://github.com/palcocerhurtado-tech/web-eqclypse",
+      "linkLabel": "Ver web EQCLYPSE en GitHub",
+      "id": "eqclypse",
+      "numero": "01",
+      "filters": [
+        "design",
+        "systems"
+      ]
+    },
+    {
+      "title": "Archon Consultancies",
+      "category": "Estrategia · Identidad · IA aplicada",
+      "description": "Una marca y un laboratorio de consultoría donde conecto marketing, operaciones de e-commerce y automatización.",
+      "image": "assets/archon-temple-dark.webp",
+      "alt": "Identidad Archon en una composición de arquitectura, mármol negro y oro",
+      "details": [
+        [
+          "La idea",
+          "Dar una forma reconocible a una propuesta que reúne criterio comercial, creatividad e inteligencia artificial."
+        ],
+        [
+          "El lenguaje",
+          "Negro, marfil y oro. Una identidad de inspiración arquitectónica que se extiende del símbolo a la presencia digital."
+        ],
+        [
+          "El sistema",
+          "Flujos de trabajo con IA aplicada a operaciones de e-commerce. Airtable, Make y n8n forman parte de las herramientas del proyecto."
+        ]
+      ],
+      "link": "https://archonconsultancies.com",
+      "linkLabel": "Visitar Archon Consultancies",
+      "id": "archon",
+      "numero": "02",
+      "filters": [
+        "design",
+        "systems"
+      ]
+    },
+    {
+      "title": "Archon Atelier",
+      "category": "Identidad visual · Exploración de marca",
+      "description": "Una exploración del universo Archon a través del monograma, la tipografía y los materiales. Carácter clásico con una expresión contemporánea.",
+      "image": "assets/atelier-metal.webp",
+      "alt": "Monograma Archon con textura metálica oscura y bordes dorados",
+      "details": [
+        [
+          "El punto de partida",
+          "Trasladar el carácter de Archon a un lenguaje visual más cercano al diseño y a la expresión editorial."
+        ],
+        [
+          "Las piezas",
+          "Monograma, firma tipográfica y aplicaciones sobre papel y metal. Variaciones que exploran la misma identidad desde distintos materiales."
+        ],
+        [
+          "La dirección",
+          "Contraste, textura y espacio. El símbolo funciona como protagonista y la tipografía mantiene una presencia reconocible."
+        ]
+      ],
+      "link": "https://archonconsultancies.com",
+      "linkLabel": "Explorar el universo Archon",
+      "id": "atelier",
+      "numero": "03",
+      "filters": [
+        "design"
+      ]
+    },
+    {
+      "title": "ADV Archon",
+      "category": "Producto digital · IA local",
+      "description": "Un asistente de terminal para macOS que reúne memoria, contexto del sistema y conectores personales en el entorno de trabajo.",
+      "image": "assets/archon-marble.webp",
+      "alt": "Emblema Archon grabado en mármol claro con un detalle dorado",
+      "details": [
+        [
+          "La idea",
+          "Explorar cómo la inteligencia artificial puede acompañar el trabajo cotidiano desde un entorno local."
+        ],
+        [
+          "La construcción",
+          "Python y una memoria en SQLite, con integración de modelos Gemini y Ollama y conectores personales."
+        ],
+        [
+          "El enfoque",
+          "Un proyecto local-first orientado a reunir contexto y herramientas. El repositorio permite conocer su implementación."
+        ]
+      ],
+      "link": "https://github.com/palcocerhurtado-tech/adv-archon",
+      "linkLabel": "Ver ADV Archon en GitHub",
+      "id": "adv",
+      "numero": "04",
+      "filters": [
+        "systems"
+      ]
+    },
+    {
+      "title": "QuantBot",
+      "category": "Python · Datos · Experimentación",
+      "description": "Un bot de trading algorítmico para Binance Spot: transformar reglas de estrategia en un sistema que se pueda probar.",
+      "image": "assets/archon-monument.webp",
+      "alt": "Monumento de mármol Archon en un paisaje de montaña",
+      "details": [
+        [
+          "La exploración",
+          "Organizar señales y reglas de estrategia en un proceso programable, con una aproximación Elliott Wave Proxy."
+        ],
+        [
+          "Las herramientas",
+          "Python, la API de Binance y backtesting para estudiar el comportamiento de las estrategias."
+        ],
+        [
+          "El alcance",
+          "El proyecto incorpora gestión de riesgo y modos paper y live. Se presenta como desarrollo técnico, sin atribuirle resultados de rentabilidad."
+        ]
+      ],
+      "link": "https://github.com/palcocerhurtado-tech/quantbot",
+      "linkLabel": "Ver QuantBot en GitHub",
+      "id": "quantbot",
+      "numero": "05",
+      "filters": [
+        "systems"
+      ]
+    },
+    {
+      "title": "OpenStudio",
+      "category": "IA creativa · Vídeo · Producción",
+      "description": "Un proyecto para conectar la generación de recursos visuales, el vídeo y la sincronización labial dentro de un flujo de producción creativa.",
+      "image": "assets/atelier-paper.webp",
+      "alt": "Firma tipográfica Archon sobre papel de textura natural",
+      "details": [
+        [
+          "La idea",
+          "Explorar un espacio de trabajo que conecte distintas etapas de la creación audiovisual asistida por IA."
+        ],
+        [
+          "El proceso",
+          "Generación de recursos, vídeo y sincronización labial como partes de una misma cadena de producción."
+        ],
+        [
+          "La construcción",
+          "Un proyecto de experimentación creativa con Next.js, Python y Remotion. Su referencia pública es mi perfil de GitHub."
+        ]
+      ],
+      "link": "https://github.com/palcocerhurtado-tech",
+      "linkLabel": "Explorar GitHub",
+      "id": "openstudio",
+      "numero": "06",
+      "filters": [
+        "design",
+        "systems"
+      ]
+    },
+    {
+      "title": "Tarjeta de contacto",
+      "category": "Web · Diseño de información",
+      "description": "Una presencia digital sencilla de compartir: una plantilla que reúne los datos de contacto, un código QR y una vCard.",
+      "image": "assets/contact-design.svg",
+      "alt": "Diseño de una tarjeta de contacto digital Archon",
+      "details": [
+        [
+          "El objetivo",
+          "Reunir los puntos de contacto en una página clara que se pueda compartir desde cualquier dispositivo."
+        ],
+        [
+          "La solución",
+          "Una plantilla en HTML y CSS con QR y vCard para facilitar el acceso a los datos y su guardado."
+        ],
+        [
+          "La entrega",
+          "Un proyecto público pensado para adaptarse, clonarse y publicarse en GitHub Pages."
+        ]
+      ],
+      "link": "https://github.com/palcocerhurtado-tech/tarjeta-contacto-plantilla",
+      "linkLabel": "Ver la plantilla en GitHub",
+      "id": "contactcard",
+      "numero": "07",
+      "filters": [
+        "design",
+        "systems"
+      ]
+    }
+  ]
+}

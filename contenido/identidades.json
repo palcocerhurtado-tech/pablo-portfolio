@@ -1,0 +1,26 @@
+{
+  "consultancies": {
+    "title": "Archon Consultancies",
+    "copy": "Estrategia, identidad e inteligencia artificial. Una presencia que une el cuidado de una marca con la lógica de sus operaciones.",
+    "image": "assets/archon-temple-dark.webp",
+    "logo": "assets/consultancies-original.png",
+    "alt": "Arquitectura Archon en mármol negro y oro",
+    "index": "01 / 03"
+  },
+  "intelligence": {
+    "title": "Inteligencia con estructura.",
+    "copy": "El arco como idea de construcción. Un lenguaje visual preciso para asistentes, automatizaciones y productos digitales.",
+    "image": "assets/archon-marble.webp",
+    "logo": "assets/archon-outline-wordmark.png",
+    "alt": "Arco y emblema Archon sobre mármol claro",
+    "index": "02 / 03"
+  },
+  "atelier": {
+    "title": "Archon Atelier",
+    "copy": "Tipografía, textura y contraste. Una exploración más expresiva de Archon a través del monograma y sus materiales.",
+    "image": "assets/atelier-metal.webp",
+    "logo": "assets/atelier-wordmark.png",
+    "alt": "Monograma Archon de metal oscuro con reflejos dorados",
+    "index": "03 / 03"
+  }
+}

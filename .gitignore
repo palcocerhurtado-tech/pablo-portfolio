@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+
+# Privado: nunca se publica (ver FASE0_PLAN.md, sección 5)
+cv/
+referencia/
+brand/originales/
+PROMPT_CLAUDE_CODE.md
+PASOS.md
+*.zip
