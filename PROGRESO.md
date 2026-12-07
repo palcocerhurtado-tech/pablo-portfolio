@@ -3,7 +3,7 @@
 ## FASE 0 · Auditoría y plan · completada
 - Plan: `FASE0_PLAN.md`. Guía de publicación: `GUIA_PUBLICAR.md`.
 
-## FASE 1 · Proyecto, sistema de diseño, cabecera, preloader, hero WebGL · completada, pendiente de OK
+## FASE 1 · Proyecto, sistema de diseño, cabecera, preloader, hero WebGL · completada y aprobada
 
 ### Qué hay
 - Proyecto Astro 7.4.14 (`astro.config.mjs`: `output: 'static'`, `trailingSlash: 'always'`, i18n ES por defecto en `/`, EN en `/en/`).
@@ -32,7 +32,7 @@
 - Fase 4: inglés completo, SEO y JSON-LD, favicons y manifest reescritos, `sitemap`, axe, optimización de imágenes (AVIF/WebP por ancho), Lighthouse (`npm run lh`).
 - Fase 5: GitHub Actions y `DESPLIEGUE.md`, `README.md`.
 
-## FASE 2 · Trabajo, Universo Archon, Cómo pienso · completada, pendiente de OK
+## FASE 2 · Trabajo, Universo Archon, Cómo pienso · completada y aprobada
 
 ### Qué hay
 - `src/components/WorkGallery.astro`: filtros con `aria-pressed` y contador anunciable, 7 tarjetas, galería anclada en escritorio (GSAP ScrollTrigger), pila vertical en móvil y sin JS.
@@ -40,7 +40,7 @@
 - `src/components/ProjectVisual.astro`: imagen (AVIF/WebP) o composición propia (ADV, QuantBot, tarjeta de contacto).
 - `src/components/Universe.astro`: tres identidades con texto sticky y crossfade, telón en escritorio, paralaje, archivo de símbolos de 6 logos.
 - `src/components/Method.astro`: «Cómo pienso» con cuatro `<details>` y línea de progreso.
-- Scripts: `features.ts` (orquesta), `scroll.ts` (Lenis), `work.ts`, `universe.ts`, `method.ts`, `reveal.ts`. Lo animado se monta y desmonta con el botón de pausa.
+- Scripts: `features.ts` (orquesta), `scroll.ts` (Lenis), `work.ts`, `universe.ts`, `fill.ts` (progreso de «Cómo pienso»), `reveal.ts`. Lo animado se monta y desmonta con el botón de pausa.
 - Textos ES y EN en `src/i18n/`. El inglés es provisional (TODO fase 4).
 
 ### Comprobaciones (evidencia)
@@ -56,6 +56,29 @@
 - Fase 4: inglés completo, SEO, JSON-LD, favicons y manifest, Lighthouse.
 - Fase 5: despliegue, `DESPLIEGUE.md`, `README.md`.
 
+## FASE 3 · Perfil, certificaciones, contacto, pie, 404, cursor · completada, pendiente de OK
+
+### Qué hay
+- `src/components/Profile.astro` (#perfil): biografía, enlaces (LinkedIn, GitHub, Archon), línea temporal con 5 experiencias (la línea se rellena al hacer scroll), formación e idiomas, cuatro bloques de competencias y «Próximo paso».
+- `src/components/Certs.astro` (#certificaciones): 5 tarjetas con ligera inclinación al pasar el cursor. Sin emisor, fecha ni enlace inventados; enlace al perfil de LinkedIn.
+- `src/components/Contact.astro` (#contacto): clave de bóveda que desciende y encaja al verla; botón magnético «Hablemos»; datos con botón para copiar el correo corporativo; «Prepara tu mensaje», que solo genera un `mailto:` con asunto y cuerpo. No envía nada.
+- `src/components/Footer.astro`: logo, copyright, selector ES | EN, botón de pausa sincronizado con la cabecera, «Volver arriba».
+- `src/pages/404.astro` y `src/pages/en/404.astro`: con `noindex`.
+- Cursor personalizado (`src/scripts/cursor.ts`): solo con puntero fino, escritorio ≥ 900 px y movimiento activo. El cursor nativo se oculta únicamente en ese caso.
+- Scripts nuevos: `fill.ts`, `pointer.ts` (imán ≤ 8 px e inclinación ≤ 3°), `cursor.ts`, `contact.ts`.
+
+### Comprobaciones (evidencia)
+- `npm run check`: 0 errores, 0 avisos, 0 pistas.
+- `npm run build`: completo, 4 páginas.
+- `node scripts/qa-fase3.mjs`: 31/31 comprobaciones OK. Cubre copia al portapapeles, formulario sin navegación y con `mailto:`, pie y cabecera sincronizados, bóveda encajada, cursor solo con puntero fino, movimiento reducido, sin JS, 404 con código 404 y `noindex`, móvil sin desbordes, axe sin violaciones serias (ES y EN) y sin peticiones externas.
+- `npm run shots` con `OUT=capturas/fase3`: 8 vistas (ES/EN × 390, 768, 1280, 1920). Sin incidencias salvo avisos de GPU de la prueba en ES móvil.
+- Peso gzip, suma de todos los JS del build: 67 KB (presupuesto 110). CSS: 10 KB (presupuesto 40).
+- Capturas en `capturas/fase3/`.
+
+### Pendientes (no son de esta fase)
+- Fase 4: inglés completo (los textos EN de esta fase son provisionales), SEO, JSON-LD, favicons y manifest, `sitemap`, axe completo, Lighthouse.
+- Decisiones para Pablo: retrato del hero (generado por IA; recomendable foto real), foto de «Sobre mí» (selfie; recomendable foto profesional), correo principal (corporativo de hotmail o personal de gmail), publicar el teléfono, certificaciones sin emisor ni fecha, texto de EQCLYPSE restaurado (recorte).
+
 ## Comandos útiles
 ```bash
 npm install          # instala dependencias (ya hecho)
@@ -65,6 +88,8 @@ npm run preview      # sirve dist/ en http://localhost:4321 (necesario para shot
 npm run check        # comprobación de tipos de Astro
 npm run contrast     # contraste WCAG de las parejas de color
 npm run shots        # capturas y comprobaciones en capturas/
+node scripts/qa-fase2.mjs   # 26 comprobaciones de la Fase 2 (con preview en marcha)
+node scripts/qa-fase3.mjs   # 31 comprobaciones de la Fase 3 (con preview en marcha)
 npm run poster       # regenera public/img/hero-poster.webp (requiere preview en marcha)
 npm run lh           # Lighthouse móvil (Fase 4)
 ```

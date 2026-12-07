@@ -1,11 +1,11 @@
-// 03 · Cómo pienso: línea de progreso dorada que avanza con el scroll por los pasos.
+// Línea que se rellena con el scroll a lo largo de una lista (Cómo pienso, línea de tiempo).
+// Sin movimiento, la línea queda completa. Devuelve la función que desmonta el listener.
 const clamp = (n: number, min: number, max: number): number => Math.min(max, Math.max(min, n));
 
-/** Devuelve la función que desmonta el listener. Sin movimiento, la línea queda completa. */
-export function mountMethod(animate: boolean): () => void {
-  const root = document.querySelector<HTMLElement>('[data-method]');
-  const bar = root?.querySelector<HTMLElement>('[data-method-progress]');
-  const list = root?.querySelector<HTMLElement>('.steps');
+export function mountFill(rootSel: string, fillSel: string, listSel: string, animate: boolean): () => void {
+  const root = document.querySelector<HTMLElement>(rootSel);
+  const bar = root?.querySelector<HTMLElement>(fillSel);
+  const list = root?.querySelector<HTMLElement>(listSel);
   if (!bar || !list) return () => {};
 
   const update = (): void => {

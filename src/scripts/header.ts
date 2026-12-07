@@ -84,15 +84,18 @@ export function initHeader(): void {
     });
   });
 
-  // Pausa de movimiento: el botón refleja el estado actual.
-  const motionBtn = document.querySelector<HTMLButtonElement>('[data-motion-toggle]');
+  // Pausa de movimiento: cabecera y pie. Todos los botones reflejan el estado actual.
+  const motionBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-motion-toggle]'));
   const syncMotion = (): void => {
-    if (!motionBtn) return;
-    const label = motionBtn.querySelector<HTMLElement>('.motion-toggle__label');
     const paused = motionPaused();
-    if (label) label.textContent = (paused ? motionBtn.dataset.paused : motionBtn.dataset.running) ?? '';
+    for (const btn of motionBtns) {
+      const label = btn.querySelector<HTMLElement>('.motion-toggle__label');
+      if (label) label.textContent = (paused ? btn.dataset.paused : btn.dataset.running) ?? '';
+    }
   };
-  motionBtn?.addEventListener('click', () => setMotionPaused(!motionPaused()));
+  for (const btn of motionBtns) {
+    btn.addEventListener('click', () => setMotionPaused(!motionPaused()));
+  }
   onMotionChange(syncMotion);
   syncMotion();
 }

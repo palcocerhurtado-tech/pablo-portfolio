@@ -1,5 +1,9 @@
 /* Utilidades de sección compartidas por las secciones de la Fase 2. */
 @layer components {
+  [id] {
+    scroll-margin-top: var(--header-h);
+  }
+
   .visually-hidden {
     position: absolute !important;
     width: 1px;

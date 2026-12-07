@@ -7,14 +7,16 @@ import '@fontsource/ibm-plex-mono/latin-500.css';
 import '../styles/index.css';
 import Preloader from '../components/Preloader.astro';
 import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 import type { Dict } from '../i18n/es';
 
 interface Props {
   t: Dict;
   path: string;
+  noindex?: boolean;
 }
 
-const { t, path } = Astro.props;
+const { t, path, noindex = false } = Astro.props;
 const site = 'https://pablo.archonconsultancies.com';
 const canonical = new URL(path, site).href;
 const esUrl = new URL('/', site).href;
@@ -34,6 +36,7 @@ const isEn = t.lang === 'en';
     <link rel="alternate" hreflang="es" href={esUrl} />
     <link rel="alternate" hreflang="en" href={enUrl} />
     <link rel="alternate" hreflang="x-default" href={esUrl} />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#0B0B0B" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={t.meta.title} />
@@ -74,6 +77,11 @@ const isEn = t.lang === 'en';
     <main id="contenido">
       <slot />
     </main>
+    <Footer t={t} />
+    <div class="cursor" data-cursor aria-hidden="true">
+      <span class="cursor__dot"></span>
+      <span class="cursor__ring"><span class="cursor__label mono">{t.cursor.view}</span></span>
+    </div>
     <script>
       import { initFeatures } from '../scripts/features';
       initFeatures();

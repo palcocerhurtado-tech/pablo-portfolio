@@ -1,0 +1,343 @@
+---
+// 06 · Contacto. La clave de bóveda desciende y encaja sobre el arco de la sección (con movimiento activo).
+// El formulario no envía nada: prepara un mailto: y el mensaje lo envía Pablo desde su correo.
+import Keystone from './Keystone.astro';
+import type { Dict } from '../i18n/es';
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+const corporate = t.contact.email;
+const subjectBase = t.contact.mailSubject;
+---
+
+<section class="contact" id="contacto" data-theme="dark" aria-labelledby="contact-title" data-contact>
+  <div class="container contact__inner">
+    <div class="vault" data-vault aria-hidden="true">
+      <Keystone class="vault__key" />
+    </div>
+
+    <p class="kicker mono">{t.contact.kicker}</p>
+    <div class="contact__top">
+      <h2 id="contact-title" class="contact__title">
+        {t.contact.title} <em>{t.contact.titleEm}</em>
+      </h2>
+      <div class="contact__cta">
+        <a class="magnet" href={`mailto:${corporate}`} data-magnetic>
+          <span>{t.contact.cta}</span>
+        </a>
+      </div>
+    </div>
+    <p class="contact__lead">{t.contact.lead}</p>
+
+    <dl class="data">
+      <div class="data__item">
+        <dt class="mono">{t.contact.corpLabel}</dt>
+        <dd>
+          <a href={`mailto:${corporate}`} data-email>{corporate}</a>
+          <button type="button" class="btn btn--ghost btn--sm" data-copy={corporate}>
+            {t.contact.copy}
+          </button>
+          <span class="data__status" role="status" aria-live="polite" data-copy-status data-ok={t.contact.copied} data-fail={t.contact.copyFail}></span>
+        </dd>
+      </div>
+      <div class="data__item">
+        <dt class="mono">{t.contact.webLabel}</dt>
+        <dd><a href={t.contact.webHref} target="_blank" rel="noopener noreferrer">{t.contact.web} ↗<span class="visually-hidden"> ({t.a11y.newTab})</span></a></dd>
+      </div>
+      <div class="data__item">
+        <dt class="mono">{t.contact.personalLabel}</dt>
+        <dd><a href={`mailto:${t.contact.personal}`}>{t.contact.personal}</a></dd>
+      </div>
+      <div class="data__item">
+        <dt class="mono">{t.contact.phoneLabel}</dt>
+        <dd><a href={t.contact.phoneHref}>{t.contact.phone}</a></dd>
+      </div>
+    </dl>
+
+    <details class="prepare">
+      <summary class="prepare__sum">
+        <span>{t.contact.formToggle}</span>
+        <span class="prepare__plus" aria-hidden="true"></span>
+      </summary>
+
+      <form class="prepare__form" method="post" enctype="text/plain" action={`mailto:${corporate}`} data-prepare data-subject={subjectBase} data-ready={t.contact.formReady}>
+        <div class="field">
+          <label for="what">{t.contact.formWhat}</label>
+          <select id="what" name="what">
+            {t.contact.options.map((o) => (
+              <option value={o}>{o}</option>
+            ))}
+          </select>
+        </div>
+        <div class="field">
+          <label for="body">{t.contact.formBody}</label>
+          <textarea id="body" name="body" rows="5"></textarea>
+        </div>
+        <div class="prepare__actions">
+          <button type="submit" class="btn btn--primary">{t.contact.formSubmit}</button>
+          <p class="prepare__note">{t.contact.formNote}</p>
+        </div>
+        <p class="prepare__status" role="status" aria-live="polite" data-prepare-status></p>
+        <a class="prepare__open" href={`mailto:${corporate}`} data-open-mail hidden>
+          {t.contact.formOpen}
+        </a>
+      </form>
+    </details>
+  </div>
+</section>
+
+<style>
+  @layer components {
+    .contact {
+      position: relative;
+      padding-block: var(--section-y);
+      background: var(--obsidiana);
+      color: var(--marmol);
+      overflow-x: clip;
+    }
+    .contact__inner {
+      position: relative;
+      display: grid;
+      gap: var(--s-6);
+    }
+
+    /* Clave de bóveda: encima del arco de la sección. */
+    .vault {
+      position: absolute;
+      left: 50%;
+      top: calc(var(--section-y) * -0.5);
+      width: clamp(90px, 10vw, 150px);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .vault__key {
+      display: block;
+      width: 100%;
+      height: auto;
+      fill: var(--oro);
+    }
+    html[data-motion='running'].js .vault__key {
+      transition:
+        transform 1.2s var(--ease-in-out),
+        opacity 0.6s var(--ease-out);
+    }
+    html[data-motion='running'].js .vault:not(.is-seated) .vault__key {
+      transform: translateY(-180px);
+      opacity: 0;
+    }
+
+    .contact__top {
+      display: grid;
+      gap: var(--s-8);
+      align-items: end;
+      margin-top: var(--s-6);
+    }
+    .contact__title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(3rem, 9vw, 9rem);
+      line-height: 0.98;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+    .contact__title em {
+      color: var(--oro-claro);
+    }
+    .contact__lead {
+      margin: 0;
+      font-size: 1.3rem;
+      font-family: var(--font-serif);
+      color: var(--ink-soft);
+      max-width: 40ch;
+    }
+
+    /* Botón circular magnético (el desplazamiento lo pone scripts/pointer.ts). */
+    .magnet {
+      display: grid;
+      place-items: center;
+      width: clamp(130px, 14vw, 170px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--oro);
+      color: var(--obsidiana);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-align: center;
+      transition: transform var(--dur-1) var(--ease-out);
+    }
+    .magnet:hover {
+      background: var(--oro-claro);
+    }
+    .magnet:focus-visible {
+      outline: 2px solid var(--oro-claro);
+      outline-offset: 6px;
+    }
+
+    .data {
+      margin: var(--s-10) 0 0;
+      display: grid;
+      gap: var(--s-6);
+      grid-template-columns: 1fr;
+    }
+    .data__item {
+      display: grid;
+      gap: var(--s-2);
+      border-top: 1px solid var(--line-dark);
+      padding-top: var(--s-4);
+    }
+    .data__item dt {
+      margin: 0;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--oro-claro);
+    }
+    .data__item dd {
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--s-3);
+      font-size: 1.2rem;
+      font-family: var(--font-serif);
+    }
+    .data a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--marmol);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+    .data a:hover {
+      border-bottom-color: var(--oro-claro);
+    }
+    .data__status {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    .prepare {
+      margin-top: var(--s-10);
+      border-top: 1px solid var(--line-dark);
+      padding-top: var(--s-4);
+    }
+    .prepare__sum {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--s-4);
+      min-height: 44px;
+      cursor: pointer;
+      list-style: none;
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+    }
+    .prepare__sum::-webkit-details-marker {
+      display: none;
+    }
+    .prepare__sum:focus-visible {
+      outline: 2px solid var(--oro-claro);
+      outline-offset: 4px;
+    }
+    .prepare__plus {
+      position: relative;
+      width: 24px;
+      height: 24px;
+      flex: none;
+    }
+    .prepare__plus::before,
+    .prepare__plus::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 14px;
+      height: 1.5px;
+      background: var(--marmol);
+      transform: translate(-50%, -50%);
+    }
+    .prepare__plus::after {
+      transform: translate(-50%, -50%) rotate(90deg);
+    }
+    .prepare[open] .prepare__plus::after {
+      transform: translate(-50%, -50%) rotate(0deg);
+    }
+    .prepare__form {
+      margin-top: var(--s-6);
+      display: grid;
+      gap: var(--s-5);
+      max-width: 640px;
+    }
+    .field {
+      display: grid;
+      gap: var(--s-2);
+    }
+    .field label {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--oro-claro);
+      font-family: var(--font-mono);
+    }
+    .field select,
+    .field textarea {
+      min-height: 44px;
+      padding: var(--s-3);
+      background: transparent;
+      color: var(--marmol);
+      border: 1px solid var(--line-dark);
+      font: inherit;
+      font-size: 16px;
+    }
+    .field select option {
+      background: var(--obsidiana);
+    }
+    .field textarea {
+      resize: vertical;
+    }
+    .prepare__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--s-4);
+    }
+    .prepare__note,
+    .prepare__status {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+    .prepare__open {
+      justify-self: start;
+      color: var(--oro-claro);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .contact__top {
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+      .data {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .magnet {
+        transition: none;
+      }
+    }
+  }
+</style>
+
+<script>
+  import { initContact } from '../scripts/contact';
+  initContact();
+</script>

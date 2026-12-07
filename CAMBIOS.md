@@ -67,3 +67,28 @@ Decisiones tomadas, desviaciones del prompt y pendientes de Pablo. Se actualiza 
 - **Peso:** 64,8 KB de JavaScript gzip y 7,8 KB de CSS, dentro de presupuesto.
 - **Requisito:** Node 22.23 o superior (`engines` de Astro 7). El equipo donde se ha probado tiene Node 24.15, que cumple.
 - **Cambios de código:** ninguno fue necesario. Solo se corrigió una advertencia de TypeScript en `scripts/qa-fase2.mjs`.
+
+## Decisiones de la Fase 3
+
+- **Formulario «Prepara tu mensaje»:** no hay servidor ni envío. Al enviar, se genera un `mailto:` con el asunto y el cuerpo escritos, y aparece un enlace para abrirlo en el correo. Sin JavaScript, el formulario sigue siendo un `mailto:` nativo (`method="post" enctype="text/plain"`). No se guarda ni se transmite ningún dato.
+- **Certificaciones:** las cinco tarjetas muestran solo el nombre y la etiqueta del tema. No llevan emisor, fecha ni enlace individual, porque el CV no los trae y no los invento. El único enlace es al perfil de LinkedIn.
+- **Clave de bóveda:** desciende y encaja cuando al menos el 35 % del bloque entra en pantalla (`IntersectionObserver`). Con movimiento reducido aparece ya encajada (comprobado en `qa-fase3.mjs`).
+- **Cursor personalizado:** solo con puntero fino, escritorio de al menos 900 px y movimiento activo. En cualquier otro caso se usa el cursor nativo. Los botones magnéticos se mueven como mucho 8 px y las tarjetas de certificación se inclinan como mucho 3°.
+- **404:** páginas `404.astro` (ES y EN) con `noindex`. GitHub Pages solo usa el `404.html` de la raíz para cualquier ruta inexistente, así que la versión EN de la 404 no se sirve automáticamente. Lo resolveré en la Fase 5 (despliegue).
+- **Pie:** el botón de pausa del pie y el de la cabecera leen y escriben el mismo estado (`archon-motion`).
+- **Ajustes de las pruebas de Playwright:** la comprobación de axe se hace después de recorrer la página con el scroll, porque un salto directo no activa los revelados; las capturas de la 404 y de la cabecera se toman en vista de ventana, porque una captura de elemento recorta la sección y reubica los elementos fijos.
+
+## Comprobaciones de la Fase 3 (evidencia)
+
+- `npm run check`: 0 errores, 0 avisos, 0 pistas.
+- `npm run build`: completo, 4 páginas.
+- `node scripts/qa-fase3.mjs`: 31/31 comprobaciones OK.
+- `npm run shots` con `OUT=capturas/fase3`: 8 vistas sin incidencias. El único aviso de consola son mensajes de GPU del entorno de prueba (SwiftShader), no de la página.
+- Peso gzip: JavaScript 67 KB en total (presupuesto 110 KB), CSS 10 KB (presupuesto 40 KB).
+
+## Pendientes de Pablo (Fase 3)
+
+- ¿Qué correo muestro como principal? Hoy el corporativo es `archon.consultancies@hotmail.com` y el personal `palcocerhurtado@gmail.com`; ambos aparecen en la web.
+- ¿Publico el teléfono como enlace `tel:`?
+- Certificaciones: ¿quieres añadir emisor, fecha o enlace de verificación para cada una?
+- Los textos EN de esta fase son provisionales y se revisan en la Fase 4.

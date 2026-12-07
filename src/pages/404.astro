@@ -1,0 +1,41 @@
+---
+// Página 404 (ES). GitHub Pages sirve /404.html para cualquier ruta inexistente.
+import Base from '../layouts/Base.astro';
+import { es } from '../i18n/es';
+---
+
+<Base t={es} path="/" noindex>
+  <section class="notfound container" data-theme="dark">
+    <p class="kicker mono">404</p>
+    <h1 class="notfound__title">{es.notFound.title}</h1>
+    <p class="notfound__lead">{es.notFound.lead}</p>
+    <a class="btn btn--primary" href="/">{es.notFound.back}</a>
+  </section>
+</Base>
+
+<style>
+  @layer components {
+    .notfound {
+      min-height: 80dvh;
+      display: grid;
+      align-content: center;
+      gap: var(--s-6);
+      padding-block: var(--section-y);
+    }
+    .notfound__title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(3rem, 8vw, 7rem);
+      line-height: 1;
+      font-weight: 500;
+    }
+    .notfound__lead {
+      margin: 0;
+      font-size: 1.2rem;
+      color: var(--ink-soft);
+    }
+    .notfound .btn {
+      justify-self: start;
+    }
+  }
+</style>

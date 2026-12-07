@@ -1,0 +1,41 @@
+---
+// Page 404 (EN). Note: GitHub Pages serves only the root /404.html; this page is kept for the /en/ tree.
+import Base from '../../layouts/Base.astro';
+import { en } from '../../i18n/en';
+---
+
+<Base t={en} path="/en/" noindex>
+  <section class="notfound container" data-theme="dark">
+    <p class="kicker mono">404</p>
+    <h1 class="notfound__title">{en.notFound.title}</h1>
+    <p class="notfound__lead">{en.notFound.lead}</p>
+    <a class="btn btn--primary" href="/en/">{en.notFound.back}</a>
+  </section>
+</Base>
+
+<style>
+  @layer components {
+    .notfound {
+      min-height: 80dvh;
+      display: grid;
+      align-content: center;
+      gap: var(--s-6);
+      padding-block: var(--section-y);
+    }
+    .notfound__title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(3rem, 8vw, 7rem);
+      line-height: 1;
+      font-weight: 500;
+    }
+    .notfound__lead {
+      margin: 0;
+      font-size: 1.2rem;
+      color: var(--ink-soft);
+    }
+    .notfound .btn {
+      justify-self: start;
+    }
+  }
+</style>

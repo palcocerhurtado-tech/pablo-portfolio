@@ -1,0 +1,426 @@
+---
+// 04 · Sobre mí y experiencia. Fondo mármol-2. Textos en contenido/textos-web-actual-es.txt y el CV.
+// Línea de tiempo que se dibuja con el scroll (scripts/fill.ts). Sin JS, la línea queda completa.
+import type { Dict } from '../i18n/es';
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+---
+
+<section class="profile" id="perfil" data-theme="light" aria-labelledby="profile-title">
+  <div class="container">
+    <header class="profile__head">
+      <p class="kicker mono">{t.profile.kicker}</p>
+      <h2 id="profile-title" class="profile__title">{t.profile.title}</h2>
+      <p class="profile__lead">{t.profile.lead}</p>
+    </header>
+
+    <div class="profile__bio">
+      <div class="profile__text">
+        {t.profile.bio.map((p) => <p>{p}</p>)}
+      </div>
+      <ul class="profile__links mono" aria-label="Enlaces">
+        {
+          t.profile.links.map((l) => (
+            <li>
+              <a href={l.href} target="_blank" rel="noopener noreferrer">
+                {l.label}
+                <span class="visually-hidden"> ({t.a11y.newTab})</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="profile__exp">
+      <p class="kicker mono">{t.profile.expKicker}</p>
+      <h3 class="profile__sub">{t.profile.expTitle}</h3>
+      <p class="profile__subLead">{t.profile.expLead}</p>
+
+      <div class="timeline-wrap" data-timeline>
+        <span class="timeline__line" aria-hidden="true"><span data-fill></span></span>
+      <ol class="timeline">
+        {
+          t.profile.experience.map((job) => (
+            <li class="timeline__item">
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <p class="timeline__period mono">{job.period}</p>
+              <h4 class="timeline__title">{job.title}</h4>
+              <p class="timeline__org">{job.org}</p>
+              <ul class="timeline__list">
+                {job.items.map((it) => (
+                  <li>{it}</li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ol>
+      </div>
+    </div>
+
+    <div class="profile__edu">
+      <p class="kicker mono">{t.profile.eduKicker}</p>
+      <h3 class="profile__sub">{t.profile.eduTitle}</h3>
+      <ul class="edu">
+        {
+          t.profile.education.map((e) => (
+            <li class="edu__item">
+              <p class="mono">{e.period}</p>
+              <h4 class="edu__title">{e.title}</h4>
+              <p class="edu__org">{e.org}</p>
+              {e.note && <p class="edu__note">{e.note}</p>}
+            </li>
+          ))
+        }
+      </ul>
+      <dl class="langs">
+        {
+          t.profile.languages.map((l) => (
+            <div class="langs__item">
+              <dt class="mono">{l.name}</dt>
+              <dd>{l.level}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <div class="skills">
+      <p class="kicker mono">{t.skills.kicker}</p>
+      <h3 class="profile__sub">{t.skills.title}</h3>
+      <div class="skills__grid">
+        {
+          t.skills.blocks.map((b) => (
+            <article class="skill">
+              <p class="mono skill__num">{b.num} / {b.title}</p>
+              <p class="skill__lead">{b.lead}</p>
+              <ul class="chips mono">
+                {b.chips.map((c) => (
+                  <li>{c}</li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+      <aside class="next">
+        <p class="mono">{t.skills.nextKicker}</p>
+        <p class="next__title">{t.skills.next}</p>
+        <p class="next__text">{t.skills.interests}</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  @layer components {
+    .profile {
+      padding-block: var(--section-y);
+      background: var(--marmol-2);
+      color: var(--obsidiana);
+    }
+    /* En este fondo el dorado oscuro no llega a 4,5:1: las etiquetas van en gris cálido. */
+    .profile .kicker {
+      color: var(--muted);
+    }
+    .profile__head {
+      display: grid;
+      gap: var(--s-4);
+      max-width: 880px;
+    }
+    .profile__title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(2.6rem, 6vw, 5.6rem);
+      line-height: 1;
+      font-weight: 500;
+    }
+    .profile__lead {
+      margin: 0;
+      font-size: 1.4rem;
+      font-family: var(--font-serif);
+      color: var(--muted);
+    }
+    .profile__sub {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+      line-height: 1.1;
+      font-weight: 500;
+    }
+    .profile__subLead {
+      margin: 0;
+      max-width: 60ch;
+      color: var(--muted);
+    }
+
+    .profile__bio {
+      margin-top: var(--s-10);
+      display: grid;
+      gap: var(--s-6);
+      max-width: 760px;
+    }
+    .profile__text {
+      display: grid;
+      gap: var(--s-4);
+      font-size: 17px;
+      line-height: 1.7;
+    }
+    .profile__text p {
+      margin: 0;
+    }
+    .profile__links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--s-4) var(--s-6);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+    }
+    .profile__links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      border-bottom: 1px solid var(--obsidiana);
+      color: var(--obsidiana);
+      text-decoration: none;
+    }
+    .profile__links a:hover {
+      border-bottom-color: var(--oro-oscuro);
+    }
+
+    .profile__exp {
+      margin-top: var(--s-12);
+      display: grid;
+      gap: var(--s-4);
+    }
+    .timeline-wrap {
+      position: relative;
+    }
+    .timeline {
+      position: relative;
+      list-style: none;
+      margin: var(--s-8) 0 0;
+      padding: 0 0 0 40px;
+      display: grid;
+      gap: var(--s-8);
+    }
+    .timeline__line {
+      position: absolute;
+      left: 6px;
+      top: 8px;
+      bottom: 8px;
+      width: 1px;
+      background: var(--linea);
+      overflow: hidden;
+    }
+    .timeline__line span {
+      position: absolute;
+      inset: 0;
+      background: var(--oro);
+      transform-origin: top center;
+      transform: scaleY(1);
+    }
+    .timeline__item {
+      position: relative;
+      display: grid;
+      gap: var(--s-2);
+    }
+    .timeline__dot {
+      position: absolute;
+      left: -40px;
+      top: 6px;
+      width: 13px;
+      height: 13px;
+      border: 1px solid var(--oro-oscuro);
+      background: var(--marmol-2);
+      transform: rotate(45deg);
+    }
+    .timeline__period {
+      margin: 0;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+    .timeline__title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.7rem;
+      line-height: 1.15;
+      font-weight: 500;
+    }
+    .timeline__org {
+      margin: 0;
+      font-size: 15px;
+    }
+    .timeline__list {
+      margin: var(--s-2) 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: var(--s-2);
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+      max-width: 62ch;
+    }
+    .timeline__list li {
+      padding-left: 14px;
+      position: relative;
+    }
+    .timeline__list li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--oro-oscuro);
+    }
+
+    .profile__edu {
+      margin-top: var(--s-12);
+      display: grid;
+      gap: var(--s-6);
+    }
+    .edu {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--s-6);
+      grid-template-columns: 1fr;
+    }
+    .edu__item {
+      display: grid;
+      gap: 6px;
+      border-top: 1px solid var(--linea);
+      padding-top: var(--s-4);
+    }
+    .edu__item > p:first-child {
+      margin: 0;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+    .edu__title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      line-height: 1.15;
+      font-weight: 500;
+    }
+    .edu__org,
+    .edu__note {
+      margin: 0;
+      font-size: 15px;
+      color: var(--muted);
+    }
+    .langs {
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--s-6);
+    }
+    .langs__item {
+      display: grid;
+      gap: 4px;
+    }
+    .langs__item dt {
+      margin: 0;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+    .langs__item dd {
+      margin: 0;
+      font-size: 17px;
+    }
+
+    .skills {
+      margin-top: var(--s-12);
+      display: grid;
+      gap: var(--s-6);
+    }
+    .skills__grid {
+      display: grid;
+      gap: var(--s-6);
+      grid-template-columns: 1fr;
+    }
+    .skill {
+      display: grid;
+      gap: var(--s-3);
+      border-top: 1px solid var(--linea);
+      padding-top: var(--s-4);
+    }
+    .skill__num {
+      margin: 0;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+    .skill__lead {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--obsidiana);
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+    }
+    .chips li {
+      padding: 6px 10px;
+      border: 1px solid var(--obsidiana);
+      border-radius: 999px;
+    }
+    .next {
+      display: grid;
+      gap: var(--s-3);
+      padding: var(--s-6);
+      border: 1px solid var(--obsidiana);
+      margin-top: var(--s-4);
+    }
+    .next > p:first-child {
+      margin: 0;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+    .next__title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+      line-height: 1.15;
+    }
+    .next__text {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    @media (min-width: 900px) {
+      .profile__bio {
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: end;
+        max-width: none;
+      }
+      .edu {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .skills__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  }
+</style>

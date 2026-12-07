@@ -1,0 +1,107 @@
+---
+// Pie: logo, copyright, selector de idioma, pausa de movimiento y volver arriba.
+import { Image } from 'astro:assets';
+import logo from '../assets/logos/consultancies-horizontal-claro.webp';
+import MotionToggle from './MotionToggle.astro';
+import type { Dict } from '../i18n/es';
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+const isEn = t.lang === 'en';
+---
+
+<footer class="footer" data-theme="dark">
+  <div class="container footer__inner">
+    <a class="footer__logo" href="#inicio" aria-label={t.footer.logoAlt}>
+      <Image src={logo} alt={t.footer.logoAlt} width={240} />
+    </a>
+    <p class="footer__copy mono">{t.footer.copy}</p>
+    <nav class="footer__nav" aria-label={t.footer.lang}>
+      <ul class="footer__list mono">
+        <li><a href="/" hreflang="es" lang="es" aria-current={isEn ? undefined : 'page'}>ES</a></li>
+        <li><a href="/en/" hreflang="en" lang="en" aria-current={isEn ? 'page' : undefined}>EN</a></li>
+      </ul>
+    </nav>
+    <div class="footer__tools">
+      <MotionToggle t={t} />
+      <a class="footer__top mono" href="#inicio" aria-label={t.footer.topLabel}>{t.footer.top}</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  @layer components {
+    .footer {
+      padding-block: var(--s-12) var(--s-10);
+      background: var(--obsidiana);
+      color: var(--marmol);
+      border-top: 1px solid var(--line-dark);
+    }
+    .footer__inner {
+      display: grid;
+      gap: var(--s-6);
+      align-items: center;
+    }
+    .footer__logo {
+      display: inline-block;
+      width: clamp(180px, 18vw, 240px);
+    }
+    .footer__logo img {
+      width: 100%;
+      height: auto;
+    }
+    .footer__copy {
+      margin: 0;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--ink-soft);
+    }
+    .footer__list {
+      display: flex;
+      gap: var(--s-4);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .footer__list a {
+      display: inline-flex;
+      align-items: center;
+      min-width: 44px;
+      min-height: 44px;
+      justify-content: center;
+      color: var(--marmol);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+    .footer__list a[aria-current='page'] {
+      color: var(--oro-claro);
+      border-bottom-color: var(--oro-claro);
+    }
+    .footer__tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--s-4) var(--s-6);
+      align-items: center;
+    }
+    .footer__top {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      color: var(--marmol);
+      text-decoration: none;
+    }
+    .footer__top:hover {
+      color: var(--oro-claro);
+    }
+
+    @media (min-width: 900px) {
+      .footer__inner {
+        grid-template-columns: auto 1fr auto auto;
+      }
+    }
+  }
+</style>
