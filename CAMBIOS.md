@@ -135,3 +135,39 @@ Lighthouse móvil simulado sobre `astro preview`, dos ejecuciones por página:
 - **Logotipos con texto en español:** el pie y la imagen de redes (`og-image`) muestran «Dos fuerzas, una arquitectura» dentro del logo. ¿Mantengo el logo tal cual o preparas una versión en inglés?
 - **Tono del inglés:** he usado inglés británico (`en-GB`). ¿Prefieres americano?
 - **Titular del hero EN:** «Ideas with character. Systems with judgement.» Es la propuesta del prompt; si tienes otra, la cambio.
+
+## Decisiones de la Fase 5
+
+- **Despliegue (`.github/workflows/deploy.yml`):** `withastro/action@v3` con `node-version: '24'` (Astro 7 exige Node 22.23 o superior; el proyecto se ha probado con Node 24.15) y `actions/deploy-pages@v4`. Permisos mínimos (`contents: read`, `pages: write`, `id-token: write`). Se ejecuta en cada `push` a `main` y manualmente. No se cancela un despliegue en curso.
+- **Versión de la acción sin verificar:** no he podido leer el `action.yml` de `@v3` desde aquí. Si el paso de construcción rechaza `node-version`, la alternativa documentada es `withastro/action@v6` (su documentación pública indica Node 24 por defecto).
+- **Rama:** el repositorio local está en `master`. La guía y `DESPLIEGUE.md` renombran a `main` antes del primer `push`.
+- **Documentación:** `DESPLIEGUE.md` (técnica) y `README.md` nuevos. `GUIA_PUBLICAR.md` (de la Fase 0) se revisó y coincide con el flujo y con el registro DNS `pablo` → `palcocerhurtado-tech.github.io`.
+- **Limpieza:**
+  - Eliminado `public/og/og-image-claro.jpg`, que no tenía ninguna referencia.
+  - `FASE0_PLAN.md`, documento interno de auditoría, deja de versionarse y se retiró de todo el historial local antes del primer `push`. Sigue en disco y no se publica.
+  - Comprobado: todos los componentes, layouts, estilos y scripts se usan.
+- **404 en inglés:** GitHub Pages solo sirve el `404.html` de la raíz, que está en español. Queda documentado en `DESPLIEGUE.md` como límite conocido.
+
+## Verificación de la Fase 5
+
+- `npm run check`: 0 errores, 0 avisos, 0 pistas.
+- `npm run build`: completo, 4 páginas. En la raíz de `dist/`: `CNAME` con `pablo.archonconsultancies.com`, `404.html`, `robots.txt`, `sitemap-index.xml` y favicons.
+- `qa-fase2` 26/26, `qa-fase3` 31/31, `qa-fase4` 38/38.
+- Workflow: YAML válido y dos trabajos (`build`, `deploy`). No se ha ejecutado en GitHub, porque no hay remoto ni `push`.
+
+## Estado del despliegue
+
+No publicado. Quedan los pasos que ejecuta Pablo, en este orden: rama `main`, repositorio `pablo-portfolio`, `push`, Pages con GitHub Actions, DNS y dominio personalizado, y la comprobación de `DESPLIEGUE.md`, §2 a §8.
+
+## Resumen final del proyecto
+
+- **Diseño:** identidad Archon (obsidiana, marfil, oro), tipografía Cormorant e Inter, hero con WebGL y fallbacks, galería anclada con diálogos de caso, universo de identidades, «Cómo pienso», perfil con línea temporal, certificaciones, contacto con clave de bóveda y pie con pausa de movimiento.
+- **Tecnología:** Astro 7 estático, GSAP, Lenis y WebGL propio, con módulos cargados solo cuando hacen falta. Sin cookies, sin analítica y sin peticiones a terceros.
+- **Rendimiento (Lighthouse móvil, local):** ES 95–98, EN 96–97. JS gzip 66 KB (presupuesto 110). CSS gzip 10 KB (presupuesto 40). Pendiente medir en dispositivo el coste del WebGL.
+- **SEO:** metadatos y hreflang por idioma, JSON-LD `Person`, sitemap con i18n y robots.
+- **Accesibilidad:** axe sin violaciones serias ni críticas en las cuatro páginas y en móvil. Foco visible, objetivos de 44 px y movimiento reducido o pausado respetado.
+
+## Pendientes de Pablo antes de publicar
+
+- **Dominio en el repositorio antiguo:** comprobar que `palcocerhurtado-tech.github.io` no tiene `pablo.archonconsultancies.com` como dominio personalizado (`DESPLIEGUE.md`, §6).
+- **Decisiones de las fases anteriores:** retrato del hero, foto de «Sobre mí», correo principal, teléfono público, certificaciones sin emisor ni fecha, texto de EQCLYPSE y logos con el lema en español.

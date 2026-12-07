@@ -16,3 +16,6 @@ capturas/
 
 # Informes de Lighthouse: se generan con `npm run lh` y no se versionan
 reports/
+
+# Documento interno de auditoría (Fase 0): no se publica ni se versiona. Se conserva solo en local.
+FASE0_PLAN.md

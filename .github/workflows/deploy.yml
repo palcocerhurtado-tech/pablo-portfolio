@@ -1,0 +1,43 @@
+# Publica la web en GitHub Pages cada vez que se sube un cambio a la rama main.
+# No se ejecuta en pull requests: solo se despliega lo que llega a main.
+name: Desplegar en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Permisos mínimos: leer el código, escribir en Pages y verificar la identidad del despliegue.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Un despliegue cada vez. No se cancela uno en curso para no dejar la web a medias.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      # Instala dependencias, construye el sitio en dist/ y lo empaqueta como artefacto de Pages.
+      - name: Construir con Astro
+        uses: withastro/action@v3
+        with:
+          node-version: '24'
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar en GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

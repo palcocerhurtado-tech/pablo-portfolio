@@ -79,7 +79,7 @@
 - Fase 4: inglés completo (los textos EN de esta fase son provisionales), SEO, JSON-LD, favicons y manifest, `sitemap`, axe completo, Lighthouse.
 - Decisiones para Pablo: retrato del hero (generado por IA; recomendable foto real), foto de «Sobre mí» (selfie; recomendable foto profesional), correo principal (corporativo de hotmail o personal de gmail), publicar el teléfono, certificaciones sin emisor ni fecha, texto de EQCLYPSE restaurado (recorte).
 
-## FASE 4 · Inglés revisado, SEO, favicons, accesibilidad, rendimiento · completada, pendiente de OK
+## FASE 4 · Inglés revisado, SEO, favicons, accesibilidad, rendimiento · completada y aprobada
 
 ### Qué hay
 - **Inglés:** revisado clave por clave frente a `src/i18n/es.ts`. Correcciones al glosario (CFGS, Bachillerato, oposiciones). Sin `TODO` pendientes.
@@ -101,6 +101,23 @@
 ### Pendientes (no son de esta fase)
 - Fase 5: `.github/workflows/deploy.yml`, `DESPLIEGUE.md`, `README.md`, nota de `404.html` raíz para la versión EN, limpieza y build final. El enlace `hreflang` a `/en/` dará 404 hasta que el dominio apunte a este build.
 - Decisiones para Pablo (ver `CAMBIOS.md`): logos con el lema en español, inglés británico o americano, titular del hero EN, y las pendientes de Fase 3.
+
+## FASE 5 · Despliegue preparado, documentación y limpieza · completada, pendiente de publicar
+
+### Qué hay
+- `.github/workflows/deploy.yml`: construye con `withastro/action@v3` (Node 24) y publica con `actions/deploy-pages@v4` en cada push a `main`.
+- `DESPLIEGUE.md` (guía técnica completa) y `README.md` del proyecto. `GUIA_PUBLICAR.md` revisada.
+- Limpieza: eliminado `public/og/og-image-claro.jpg` (sin referencias). `FASE0_PLAN.md` deja de versionarse y se retiró de todo el historial local antes del primer `push`.
+- Límite documentado: la 404 de GitHub Pages es la de la raíz, en español.
+
+### Comprobaciones (evidencia)
+- `npm run check`: 0 errores, 0 avisos, 0 pistas. `npm run build`: completo, 4 páginas, `CNAME` presente en la raíz.
+- `qa-fase2` 26/26, `qa-fase3` 31/31, `qa-fase4` 38/38.
+- Workflow: YAML válido. No se ha ejecutado en GitHub.
+
+### Pendientes (fuera de esta fase, a cargo de Pablo)
+- `git branch -M main`, crear `pablo-portfolio` (público), `git push`, Pages con GitHub Actions, DNS y dominio personalizado (`DESPLIEGUE.md`, §2 a §6).
+- Comprobar el dominio en el repositorio antiguo (`DESPLIEGUE.md`, §6).
 
 ## Comandos útiles
 ```bash
