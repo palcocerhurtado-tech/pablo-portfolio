@@ -10,6 +10,13 @@ export default defineConfig({
   build: {
     inlineStylesheets: 'auto',
   },
+  // Los scripts deben compilarse para iOS 13 / Safari 13: sin esto, el operador ||= (Safari 14+)
+  // impide que se ejecute el bundle de interacción (filtros de Trabajo, galería, diálogos) en iPhones antiguos.
+  vite: {
+    build: {
+      target: ['safari13', 'ios13'],
+    },
+  },
   i18n: {
     defaultLocale: 'es',
     locales: ['es', 'en'],
