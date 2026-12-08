@@ -1,11 +1,13 @@
 ---
 // Visual de un proyecto: imagen (con AVIF/WebP) o composición propia (HTML/CSS/SVG) cuando el proyecto no tiene imagen.
 // Las composiciones son decorativas: no muestran datos ni resultados.
-import { Picture } from 'astro:assets';
+import { Image, Picture } from 'astro:assets';
 import eqclypsePhoto from '../assets/work/eqclypse-photo.webp';
 import archonTemple from '../assets/work/archon-temple-dark.webp';
 import atelierMetal from '../assets/work/atelier-metal.webp';
 import atelierPaper from '../assets/work/atelier-paper-wordmark.webp';
+import outlineMark from '../assets/logos/archon-outline.png';
+import starMark from '../assets/brand/archon-simbolo-estrella.webp';
 import type { Dict } from '../i18n/es';
 
 interface Props {
@@ -54,6 +56,7 @@ const candles = Array.from({ length: 14 }, (_, i) => ({
 {
   id === 'adv' && (
     <div class="visual visual--terminal" aria-hidden="true">
+      <Image src={outlineMark} alt="" width={555} class="visual__mark" />
       <div class="visual__bar">
         <span></span><span></span><span></span>
       </div>
@@ -82,6 +85,7 @@ const candles = Array.from({ length: 14 }, (_, i) => ({
 {
   id === 'contactcard' && (
     <div class="visual visual--card" aria-hidden="true">
+      <Image src={starMark} alt="" width={512} class="visual__mark visual__mark--star" />
       <p class="visual__kicker mono">{t.brand.tag}</p>
       <p class="visual__name">{t.hero.name}</p>
       <ul class="visual__chips mono">
@@ -99,12 +103,31 @@ const candles = Array.from({ length: 14 }, (_, i) => ({
       padding: 0;
       display: block;
     }
+    /* La imagen entera, sin recortes: si el marco no tiene su proporción, queda enmarcada en obsidiana. */
     .visual--img picture,
     .visual--img img {
       display: block;
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+    }
+
+    .visual__mark {
+      position: absolute;
+      height: auto;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+    .visual--terminal .visual__mark {
+      right: -14%;
+      bottom: -18%;
+      width: 56%;
+    }
+    .visual__mark--star {
+      right: -8%;
+      top: -10%;
+      width: 60%;
+      opacity: 0.12;
     }
 
     .visual {
@@ -181,13 +204,18 @@ const candles = Array.from({ length: 14 }, (_, i) => ({
       }
     }
 
+    /* Tarjeta de contacto: proporción de tarjeta física, centrada en el marco. */
     .visual--card {
-      background: var(--obsidiana);
-      border: 1px solid rgb(198 171 119 / 0.35);
-      margin: clamp(16px, 4vw, 48px);
+      --m: clamp(16px, 4vw, 40px);
       width: auto;
       height: auto;
-      min-height: 60%;
+      margin: var(--m);
+      min-height: calc(100% - 2 * var(--m));
+      align-content: space-between;
+      padding: clamp(20px, 3vw, 36px);
+      background: linear-gradient(135deg, #0b0b0b 0%, #17140f 55%, #0b0b0b 100%);
+      border: 1px solid rgb(198 171 119 / 0.45);
+      box-shadow: inset 0 0 0 4px var(--obsidiana), inset 0 0 0 5px rgb(198 171 119 / 0.18);
     }
     .visual__kicker {
       margin: 0;

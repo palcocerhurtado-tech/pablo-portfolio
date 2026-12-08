@@ -167,6 +167,16 @@ No publicado. Quedan los pasos que ejecuta Pablo, en este orden: rama `main`, re
 - **SEO:** metadatos y hreflang por idioma, JSON-LD `Person`, sitemap con i18n y robots.
 - **Accesibilidad:** axe sin violaciones serias ni críticas en las cuatro páginas y en móvil. Foco visible, objetivos de 44 px y movimiento reducido o pausado respetado.
 
+## Revisión visual tras la primera publicación
+
+Pablo revisó la web publicada y pidió tres cambios. Sus retratos (`pablo-hero.webp`, `pablo-about.webp`) no se tocan.
+
+- **Imágenes cortadas:** las imágenes de proyecto y del universo ya no se recortan (`object-fit: contain`). Si el marco no tiene la proporción de la imagen, queda enmarcada en obsidiana.
+- **OpenStudio (`atelier-paper-wordmark.webp`):** el recorte pasa de 590 a 530 px de alto. Así se retira la línea de texto de la errata (regla 6 de `CLAUDE.md`) sin dejar un fragmento visible de ella.
+- **ADV y tarjeta de contacto:** antes mostraban casi solo texto sobre un fondo negro. Ahora llevan el arco de Archon en contorno al 14 % de opacidad (ADV) y la estrella de Archon al 12 % (tarjeta). Son decorativos y no muestran datos.
+- **Correos:** la sección Contacto muestra los dos, el corporativo (`archon.consultancies@hotmail.com`) y el personal (`palcocerhurtado@gmail.com`).
+- **Verificación:** `npm run check` sin errores, `qa-fase2` 26/26, `qa-fase3` 31/31 y `qa-fase4` 38/38, con capturas de escritorio y móvil revisadas.
+
 ## Pendientes de Pablo antes de publicar
 
 - **Dominio en el repositorio antiguo:** comprobar que `palcocerhurtado-tech.github.io` no tiene `pablo.archonconsultancies.com` como dominio personalizado (`DESPLIEGUE.md`, §6).

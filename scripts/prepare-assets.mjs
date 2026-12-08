@@ -15,7 +15,7 @@ await sharp(`${REF}/eqclypse-case.webp`)
   .toFile(`${OUT}/work/eqclypse-photo.webp`);
 
 await sharp(`${REF}/atelier-paper.webp`)
-  .extract({ left: 0, top: 0, width: 1600, height: 590 })
+  .extract({ left: 0, top: 0, width: 1600, height: 530 })
   .webp({ quality: 88 })
   .toFile(`${OUT}/work/atelier-paper-wordmark.webp`);
 
