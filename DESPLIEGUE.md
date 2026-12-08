@@ -68,11 +68,11 @@ Sin `https://` en el destino. La propagación puede tardar desde unos minutos ha
 
 En **Settings → Pages → Custom domain** escribir `pablo.archonconsultancies.com` y guardar. Cuando GitHub verifique el DNS, marcar **Enforce HTTPS**.
 
-**Antes de añadir el dominio en el repositorio nuevo**, comprobar el repositorio antiguo `palcocerhurtado-tech.github.io`: si tiene el mismo dominio personalizado configurado (Settings → Pages), GitHub no lo asignará al nuevo. Quitarlo ahí es la única modificación que se hace en el repositorio antiguo. No he podido comprobar ese estado desde aquí.
+**Antes de añadir el dominio en el repositorio nuevo**, quitarlo de cualquier repositorio de la cuenta que lo tenga configurado (Settings → Pages → Custom domain). GitHub no permite el mismo dominio en dos repositorios. En la primera publicación lo tenía `portfolio-pablo`, no `palcocerhurtado-tech.github.io`; al quitarlo de allí, la web que servía ese dominio dejó de verse.
 
 ## 7. Convivencia con la web antigua
 
-- `palcocerhurtado-tech.github.io` sigue sirviendo la web antigua en su propia URL.
+- La web antigua ya no está en `pablo.archonconsultancies.com`. Si el repositorio antiguo sigue publicado en su propia URL, eso no cambia con este despliegue.
 - `pablo.archonconsultancies.com` sirve la web nueva en cuanto el dominio queda asignado al repositorio `pablo-portfolio`.
 - Retirar la web antigua es una decisión posterior y no forma parte de este despliegue.
 
