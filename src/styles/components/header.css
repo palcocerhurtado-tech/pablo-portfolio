@@ -203,14 +203,35 @@
     text-transform: uppercase;
   }
 
+  /* Panel a pantalla completa, por debajo de la cabecera: el botón de cerrar sigue visible y pulsable. */
   .mobile-menu {
     position: fixed;
     inset: 0;
-    z-index: 49;
+    z-index: 40;
+    height: 100vh;
+    height: 100dvh;
     overflow-y: auto;
-    padding: calc(var(--header-h) + 32px) var(--gutter) 40px;
+    overscroll-behavior: contain;
+    padding: calc(var(--header-h) + 24px) var(--gutter) 40px;
     background: var(--obsidiana);
     color: var(--marmol);
+  }
+
+  /* Con el menú abierto, la cabecera es oscura aunque la sección de debajo sea clara. */
+  .menu-open .site-header {
+    color: var(--marmol);
+    background: var(--obsidiana);
+    transform: none;
+  }
+
+  .menu-open .site-header .brand__img--light,
+  .menu-open .site-header[data-theme='light'] .brand__img--light {
+    display: none;
+  }
+
+  .menu-open .site-header .brand__img--dark,
+  .menu-open .site-header[data-theme='light'] .brand__img--dark {
+    display: block;
   }
 
   .mobile-menu[hidden] {

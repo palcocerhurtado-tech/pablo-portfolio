@@ -1,13 +1,11 @@
 ---
 // Visual de un proyecto: imagen (con AVIF/WebP) o composición propia (HTML/CSS/SVG) cuando el proyecto no tiene imagen.
 // Las composiciones son decorativas: no muestran datos ni resultados.
-import { Image, Picture } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import eqclypsePhoto from '../assets/work/eqclypse-photo.webp';
 import archonTemple from '../assets/work/archon-temple-dark.webp';
 import atelierMetal from '../assets/work/atelier-metal.webp';
 import atelierPaper from '../assets/work/atelier-paper-wordmark.webp';
-import outlineMark from '../assets/logos/archon-outline.png';
-import starMark from '../assets/brand/archon-simbolo-estrella.webp';
 import type { Dict } from '../i18n/es';
 
 interface Props {
@@ -56,7 +54,9 @@ const candles = Array.from({ length: 14 }, (_, i) => ({
 {
   id === 'adv' && (
     <div class="visual visual--terminal" aria-hidden="true">
-      <Image src={outlineMark} alt="" width={555} class="visual__mark" />
+      <svg class="visual__mark visual__mark--grid" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+        <path d="M0 40H200M0 80H200M0 120H200M0 160H200M40 0V200M80 0V200M120 0V200M160 0V200" />
+      </svg>
       <div class="visual__bar">
         <span></span><span></span><span></span>
       </div>
@@ -85,7 +85,9 @@ const candles = Array.from({ length: 14 }, (_, i) => ({
 {
   id === 'contactcard' && (
     <div class="visual visual--card" aria-hidden="true">
-      <Image src={starMark} alt="" width={512} class="visual__mark visual__mark--star" />
+      <svg class="visual__mark visual__mark--grid visual__mark--card" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+        <path d="M0 40H200M0 80H200M0 120H200M0 160H200M40 0V200M80 0V200M120 0V200M160 0V200" />
+      </svg>
       <p class="visual__kicker mono">{t.brand.tag}</p>
       <p class="visual__name">{t.hero.name}</p>
       <ul class="visual__chips mono">
@@ -123,11 +125,17 @@ const candles = Array.from({ length: 14 }, (_, i) => ({
       bottom: -18%;
       width: 56%;
     }
-    .visual__mark--star {
-      right: -8%;
-      top: -10%;
-      width: 60%;
-      opacity: 0.12;
+    /* Rejilla fina en oro: decorativa, sin formas de arco ni logotipos. */
+    .visual__mark--grid {
+      fill: none;
+      stroke: var(--oro-claro);
+      stroke-width: 1;
+    }
+    .visual__mark--card {
+      right: -12%;
+      top: -14%;
+      width: 70%;
+      opacity: 0.1;
     }
 
     .visual {

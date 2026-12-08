@@ -1,17 +1,10 @@
 ---
 // 02 · Universo Archon. Escritorio: texto sticky a la izquierda con crossfade, imágenes a sangre a la derecha.
 // Móvil: tres bloques apilados (texto e imagen por identidad). Sin JS todo queda visible.
-import { Image, Picture } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import templeImg from '../assets/work/archon-temple-dark.webp';
 import marbleImg from '../assets/universe-marble.webp';
 import metalImg from '../assets/work/atelier-metal.webp';
-import logoConsultanciesClaro from '../assets/logos/consultancies-horizontal-claro.webp';
-import logoConsultanciesOscuro from '../assets/logos/consultancies-horizontal-oscuro.webp';
-import logoPrimary from '../assets/logos/archon-primary.png';
-import logoSymbol from '../assets/logos/archon-symbol.png';
-import logoOutline from '../assets/logos/archon-outline.png';
-import logoOutlineWordmark from '../assets/logos/archon-outline-wordmark.png';
-import logoMonogram from '../assets/logos/atelier-monogram.png';
 import type { Dict } from '../i18n/es';
 
 interface Props {
@@ -20,20 +13,7 @@ interface Props {
 const { t } = Astro.props;
 
 const images: ImageMetadata[] = [templeImg, marbleImg, metalImg];
-// Logo de cada identidad según la jerarquía de brand/LEEME.md: Consultancies usa la versión v2 (estrella).
-const logos = [
-  { src: logoConsultanciesClaro, width: 300 },
-  { src: logoOutlineWordmark, width: 300 },
-  { src: logoMonogram, width: 120 },
-];
-const archive = [
-  { src: logoConsultanciesOscuro, ...t.universe.archive[0] },
-  { src: logoPrimary, ...t.universe.archive[1] },
-  { src: logoSymbol, ...t.universe.archive[2] },
-  { src: logoOutline, ...t.universe.archive[3] },
-  { src: logoOutlineWordmark, ...t.universe.archive[4] },
-  { src: logoMonogram, ...t.universe.archive[5] },
-];
+// Una marca simple por identidad, dibujada aquí (sin arcos ni recursos de brand/). Son decorativas.
 ---
 
 <section class="universe" id="estudio" data-theme="dark" aria-labelledby="universe-title" data-universe>
@@ -52,12 +32,29 @@ const archive = [
         t.universe.identities.map((it, i) => (
           <div class="universe__copy" data-copy={i} data-active={i === 0 ? 'true' : undefined}>
             <p class="universe__index mono">{it.index}</p>
-            <Image
-              src={logos[i].src}
-              alt=""
-              width={logos[i].width}
-              class={i === 0 ? 'universe__logo' : i === 1 ? 'universe__logo is-tile' : 'universe__logo is-inverted'}
-            />
+            <span class="universe__mark" aria-hidden="true">
+              <svg viewBox="0 0 120 120" focusable="false">
+                {i === 0 && (
+                  <>
+                    <circle cx="46" cy="60" r="30" />
+                    <circle cx="74" cy="60" r="30" class="is-accent" />
+                  </>
+                )}
+                {i === 1 && (
+                  <>
+                    <path d="M20 20H100V100H20Z" />
+                    <path d="M20 20L100 100M100 20L20 100" />
+                    <circle cx="60" cy="60" r="8" class="is-accent" />
+                  </>
+                )}
+                {i === 2 && (
+                  <>
+                    <path d="M20 94L60 26L100 94" />
+                    <path d="M36 70H84" class="is-accent" />
+                  </>
+                )}
+              </svg>
+            </span>
             <h3 class="universe__name">{it.name}</h3>
             <p class="universe__sub">{it.title}</p>
             <p class="universe__text">{it.copy}</p>
@@ -86,23 +83,6 @@ const archive = [
     <div class="universe__veil" aria-hidden="true"></div>
   </div>
 
-  <div class="container universe__archive">
-    <details class="archive">
-      <summary class="archive__toggle mono">{t.universe.archiveToggle}</summary>
-      <ul class="archive__grid">
-        {
-          archive.map((a) => (
-            <li class="archive__item">
-              <div class="archive__tile">
-                <Image src={a.src} alt={a.alt} width={280} class="archive__logo" />
-              </div>
-              <p class="mono">{a.label}</p>
-            </li>
-          ))
-        }
-      </ul>
-    </details>
-  </div>
 </section>
 
 <style>
@@ -209,20 +189,24 @@ const archive = [
       letter-spacing: 0.1em;
       color: var(--oro-claro);
     }
-    .universe__logo {
-      width: clamp(180px, 22vw, 280px);
-      height: auto;
+    .universe__mark {
+      display: block;
+      width: clamp(120px, 14vw, 160px);
+      aspect-ratio: 1;
       margin-block: var(--s-2);
     }
-    .universe__logo.is-inverted {
-      filter: invert(1);
+    .universe__mark svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: var(--marmol);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
-    .universe__logo.is-tile {
-      width: auto;
-      height: auto;
-      max-width: min(100%, 280px);
-      background: var(--marmol);
-      padding: 12px 16px;
+    .universe__mark .is-accent {
+      stroke: var(--oro-claro);
     }
     .universe__name {
       margin: 0;
@@ -246,56 +230,6 @@ const archive = [
 
     .universe__veil {
       display: none;
-    }
-
-    /* Archivo de símbolos */
-    .universe__archive {
-      margin-top: var(--s-12);
-    }
-    .archive__toggle {
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      padding-inline: 4px;
-      border-bottom: 1px solid var(--oro-claro);
-      list-style: none;
-      font-size: 12px;
-      letter-spacing: 0.12em;
-      color: var(--oro-claro);
-    }
-    .archive__toggle::-webkit-details-marker {
-      display: none;
-    }
-    .archive__toggle:focus-visible {
-      outline: 2px solid var(--oro-claro);
-      outline-offset: 4px;
-    }
-    .archive__grid {
-      list-style: none;
-      margin: var(--s-6) 0 0;
-      padding: 0;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--s-4);
-    }
-    .archive__tile {
-      display: grid;
-      place-items: center;
-      aspect-ratio: 4 / 3;
-      background: var(--marmol);
-      padding: clamp(16px, 3vw, 32px);
-    }
-    .archive__logo {
-      width: 100%;
-      max-width: 240px;
-      height: auto;
-    }
-    .archive__item p {
-      margin: var(--s-2) 0 0;
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      color: var(--ink-soft);
     }
 
     @media (min-width: 900px) {
@@ -372,11 +306,6 @@ const archive = [
       }
     }
 
-    @media (min-width: 900px) {
-      .universe__archive .archive__grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
 
     @media (max-width: 899px) {
       .universe__figure {

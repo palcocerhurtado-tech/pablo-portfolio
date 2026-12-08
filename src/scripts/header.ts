@@ -7,7 +7,8 @@ export function initHeader(): void {
   const root = document.documentElement;
   const progress = header.querySelector<HTMLElement>('[data-progress]');
   const menuBtn = header.querySelector<HTMLButtonElement>('[data-menu-toggle]');
-  const panel = header.querySelector<HTMLElement>('[data-mobile-menu]');
+  // El panel está fuera de la cabecera (ver Header.astro): se busca en el documento.
+  const panel = document.querySelector<HTMLElement>('[data-mobile-menu]');
   const sections = Array.from(document.querySelectorAll<HTMLElement>('main [data-theme]'));
 
   // Scroll: sombra, ocultar al bajar, barra de progreso y tema (oscuro/claro) según la sección bajo la cabecera.
@@ -26,6 +27,11 @@ export function initHeader(): void {
 
     const max = document.documentElement.scrollHeight - window.innerHeight;
     if (progress) progress.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+
+    if (menuOpen) {
+      if (header.dataset.theme !== 'dark') header.dataset.theme = 'dark';
+      return;
+    }
 
     for (const s of sections) {
       const r = s.getBoundingClientRect();
@@ -59,6 +65,7 @@ export function initHeader(): void {
     if (panel) panel.hidden = !open;
     if (open) {
       header.classList.remove('is-hidden');
+      header.dataset.theme = 'dark';
       panel?.querySelector<HTMLElement>('a')?.focus();
     } else {
       menuBtn?.focus();

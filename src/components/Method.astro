@@ -1,8 +1,7 @@
 ---
 // 03 · Cómo pienso. Escritorio: bloque izquierdo sticky y cuatro pasos a la derecha con línea de progreso dorada.
 // Cada paso es un <details> accesible. Móvil: apilado sin sticky.
-import { Image, Picture } from 'astro:assets';
-import outlineMark from '../assets/logos/archon-outline.png';
+import { Picture } from 'astro:assets';
 import pabloAbout from '../assets/pablo-about.webp';
 import type { Dict } from '../i18n/es';
 
@@ -15,7 +14,11 @@ const { t } = Astro.props;
 <section class="method" id="metodo" data-theme="light" aria-labelledby="method-title" data-method>
   <div class="container method__grid">
     <div class="method__stage">
-      <Image src={outlineMark} alt="" width={420} class="method__mark" aria-hidden="true" />
+      <svg class="method__mark" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+        <circle cx="100" cy="100" r="98" />
+        <circle cx="100" cy="100" r="66" />
+        <circle cx="100" cy="100" r="34" />
+      </svg>
       <p class="kicker mono">{t.method.kicker}</p>
       <h2 id="method-title" class="method__title">{t.method.title}</h2>
       <p class="method__lead">{t.method.lead}</p>
@@ -75,6 +78,7 @@ const { t } = Astro.props;
       gap: var(--s-4);
       align-content: start;
     }
+    /* Fondo: tres círculos concéntricos finos, muy suaves. */
     .method__mark {
       position: absolute;
       top: -40px;
@@ -83,6 +87,9 @@ const { t } = Astro.props;
       height: auto;
       opacity: 0.07;
       pointer-events: none;
+      fill: none;
+      stroke: var(--obsidiana);
+      stroke-width: 1;
     }
     .method__title {
       margin: 0;

@@ -66,23 +66,24 @@ const links = [
     </div>
   </div>
 
-  <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
-    <ul>
-      {
-        links.map((l) => (
-          <li>
-            <a href={l.href} data-menu-link>{l.label}</a>
-          </li>
-        ))
-      }
-      <li>
-        <a href="#contacto" data-menu-link>{t.nav.contact}</a>
-      </li>
-    </ul>
-  </div>
-
   <div class="progress" data-progress aria-hidden="true"></div>
 </header>
+
+<!-- Fuera de la cabecera: la cabecera tiene filtros y transformaciones que harían que el panel no ocupe la pantalla. -->
+<div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+  <ul>
+    {
+      links.map((l) => (
+        <li>
+          <a href={l.href} data-menu-link>{l.label}</a>
+        </li>
+      ))
+    }
+    <li>
+      <a href="#contacto" data-menu-link>{t.nav.contact}</a>
+    </li>
+  </ul>
+</div>
 
 <script>
   import { initHeader } from '../scripts/header';

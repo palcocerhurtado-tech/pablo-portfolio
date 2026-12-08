@@ -216,7 +216,6 @@ export const en: Dict = {
     title: 'Classic in essence. Current in expression.',
     lead: 'Black, ivory and gold. A language of its own that connects structure and sensitivity.',
     palette: ['BLACK', 'IVORY', 'GOLD'],
-    archiveToggle: 'VIEW THE SYMBOL ARCHIVE +',
     identities: [
       {
         index: '01 / 03',
@@ -240,14 +239,22 @@ export const en: Dict = {
         alt: 'Archon monogram in dark metal with gold reflections',
       },
     ],
-    archive: [
-      { label: 'Consultancies / composition', alt: 'Archon Consultancies logo' },
-      { label: 'Archon / primary', alt: 'Primary Archon logo' },
-      { label: 'Architecture / solid', alt: 'Solid Archon symbol' },
-      { label: 'Architecture / outline', alt: 'Outline Archon symbol' },
-      { label: 'Archon / outline', alt: 'Outline Archon logo' },
-      { label: 'Atelier / monogram', alt: 'Archon Atelier monogram' },
-    ],
+  },
+  automations: {
+    kicker: 'AUTOMATIONS',
+    title: 'Workflows that run on their own.',
+    lead: 'Automations I have built with n8n and AI models. Each one solves a concrete task from start to finish.',
+    whatLabel: 'What it does',
+    useLabel: 'What it is for',
+    flowLabel: 'Workflow steps',
+    item: {
+      name: 'Archon web auditor',
+      tagline: 'From a website address to an audit report.',
+      what: 'It takes a URL and collects the homepage, four key pages, robots.txt, sitemap.xml and the speed measured with Google PageSpeed. Then four analyses with a local AI model (Nemotron) produce the report, a summary and an email draft.',
+      use: 'Useful for preparing a first proposal from real data on the client’s website.',
+      steps: ['Data collection', 'Local AI analysis', 'Report and email'],
+      stack: 'n8n · Nemotron (local) · Google PageSpeed',
+    },
   },
   method: {
     kicker: '03 / HOW I THINK',

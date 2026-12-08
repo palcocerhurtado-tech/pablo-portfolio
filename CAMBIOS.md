@@ -177,6 +177,16 @@ Pablo revisó la web publicada y pidió tres cambios. Sus retratos (`pablo-hero.
 - **Correos:** la sección Contacto muestra los dos, el corporativo (`archon.consultancies@hotmail.com`) y el personal (`palcocerhurtado@gmail.com`).
 - **Verificación:** `npm run check` sin errores, `qa-fase2` 26/26, `qa-fase3` 31/31 y `qa-fase4` 38/38, con capturas de escritorio y móvil revisadas.
 
+## Segunda revisión tras la publicación
+
+Pablo pidió menos logotipos y arcos, menos recursos del zip en las secciones y un apartado de automatizaciones.
+
+- **Logotipos y arcos:** se quitan los logos del archivo de símbolos del Universo (y el archivo entero), el monograma de sello del hero, la estrella de fondo del hero y el arco del fondo de «Cómo pienso». En su lugar hay formas simples dibujadas en SVG o CSS: dos círculos (Consultancies), una malla con diagonales (Intelligence), un triángulo con travesaño (Atelier), tres círculos concéntricos (Cómo pienso), un rombo dorado (cierre de Contacto) y una rejilla fina (ADV y tarjeta). No se usa ningún recurso de brand/ en estas piezas. Se mantienen el logo de la cabecera y el del pie.
+- **Automatizaciones:** nueva sección tras Trabajo con el «Auditor web · Archon» (n8n, Nemotron local, Google PageSpeed): qué hace, para qué sirve y los tres pasos del flujo. Textos en ES y EN.
+- **Menú móvil:** el panel estaba dentro de la cabecera y no se podía cerrar. Ahora está fuera, por debajo de la cabecera, y el botón abre y cierra en todos los anchos.
+- **Formulario de contacto:** «Preparar mensaje» abre el correo del visitante con el texto ya escrito. Si no hay programa de correo, queda el enlace.
+- **Verificación:** `npm run check` sin errores; `qa-fase2` 26/26, `qa-fase3` 31/31 y `qa-fase4` 38/38. Las capturas de cada sección y del menú abierto se revisaron en escritorio y móvil.
+
 ## Pendientes de Pablo antes de publicar
 
 - **Dominio en el repositorio antiguo:** comprobar que `palcocerhurtado-tech.github.io` no tiene `pablo.archonconsultancies.com` como dominio personalizado (`DESPLIEGUE.md`, §6).

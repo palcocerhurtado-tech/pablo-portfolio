@@ -1,0 +1,157 @@
+---
+// 01 · Automatizaciones: flujos propios (n8n) con su explicación. Sin logotipos: solo tipografía y líneas finas.
+import type { Dict } from '../i18n/es';
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+const a = t.automations;
+---
+
+<section class="auto" id="automatizaciones" data-theme="light" aria-labelledby="auto-title" data-auto>
+  <div class="container">
+    <p class="kicker mono">{a.kicker}</p>
+    <h2 id="auto-title" class="auto__title">{a.title}</h2>
+    <p class="auto__lead">{a.lead}</p>
+
+    <article class="auto__card">
+      <div class="auto__main">
+        <p class="auto__stack mono">{a.item.stack}</p>
+        <h3 class="auto__name">{a.item.name}</h3>
+        <p class="auto__tagline">{a.item.tagline}</p>
+
+        <ol class="auto__flow" aria-label={a.flowLabel}>
+          {
+            a.item.steps.map((s, i) => (
+              <li class="auto__step">
+                <span class="auto__num mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <span class="auto__label">{s}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      <dl class="auto__info">
+        <div>
+          <dt class="mono">{a.whatLabel}</dt>
+          <dd>{a.item.what}</dd>
+        </div>
+        <div>
+          <dt class="mono">{a.useLabel}</dt>
+          <dd>{a.item.use}</dd>
+        </div>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<style>
+  @layer components {
+    .auto {
+      position: relative;
+      padding-block: var(--section-y);
+      background: var(--marmol);
+      color: var(--obsidiana);
+    }
+
+    .auto__title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 6vw, 5.5rem);
+      line-height: 1;
+      font-weight: 500;
+    }
+
+    .auto__lead {
+      max-width: 52ch;
+      margin: var(--s-5) 0 0;
+      font-size: 1.1rem;
+      color: var(--muted);
+    }
+
+    .auto__card {
+      margin-top: var(--s-10);
+      display: grid;
+      gap: var(--s-8);
+      padding-top: var(--s-8);
+      border-top: 1px solid rgb(11 11 11 / 0.2);
+    }
+
+    .auto__stack {
+      margin: 0;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--oro-oscuro);
+    }
+
+    .auto__name {
+      margin: var(--s-2) 0 0;
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 500;
+      line-height: 1.05;
+    }
+
+    .auto__tagline {
+      margin: var(--s-3) 0 0;
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      color: var(--oro-oscuro);
+    }
+
+    .auto__flow {
+      list-style: none;
+      margin: var(--s-8) 0 0;
+      padding: 0;
+      border-top: 1px solid rgb(11 11 11 / 0.2);
+    }
+
+    .auto__step {
+      display: flex;
+      align-items: baseline;
+      gap: var(--s-4);
+      padding: var(--s-4) 0;
+      border-bottom: 1px solid rgb(11 11 11 / 0.2);
+    }
+
+    .auto__num {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--oro-oscuro);
+    }
+
+    .auto__label {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+    }
+
+    .auto__info {
+      margin: 0;
+      display: grid;
+      gap: var(--s-6);
+    }
+
+    .auto__info dt {
+      margin: 0;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--oro-oscuro);
+    }
+
+    .auto__info dd {
+      margin: var(--s-2) 0 0;
+      max-width: 62ch;
+      color: var(--muted);
+    }
+
+    @media (min-width: 900px) {
+      .auto__card {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: var(--s-12);
+        align-items: start;
+      }
+    }
+  }
+</style>

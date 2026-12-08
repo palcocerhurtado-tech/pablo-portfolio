@@ -1,8 +1,6 @@
 ---
-import { Image, Picture } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import pabloHero from '../assets/pablo-hero.webp';
-import monogramAR from '../assets/brand/monograma-AR.png';
-import starMark from '../assets/brand/archon-simbolo-estrella.webp';
 import type { Dict } from '../i18n/es';
 
 interface Props {
@@ -15,7 +13,6 @@ const { t } = Astro.props;
   <div class="hero__bg" data-hero-bg aria-hidden="true">
     <canvas class="hero__canvas" data-hero-canvas></canvas>
     <div class="hero__grain"></div>
-    <Image src={starMark} alt="" width={512} height={525} class="hero__watermark" />
   </div>
 
   <div class="container hero__top mono">
@@ -58,7 +55,7 @@ const { t } = Astro.props;
           </defs>
           <text><textPath href="#hero-ring-path">{t.hero.stamp} · {t.hero.stamp} ·</textPath></text>
         </svg>
-        <Image src={monogramAR} alt="" width={781} height={665} class="hero__stamp-mono" />
+        <span class="hero__stamp-dot"></span>
       </div>
       <span class="hero__vertical mono" aria-hidden="true">{t.hero.figure}</span>
       <figcaption class="hero__caption">

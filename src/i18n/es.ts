@@ -214,7 +214,6 @@ export const es = {
     title: 'Clásico en esencia. Actual en expresión.',
     lead: 'Negro, marfil y oro. Un lenguaje propio que conecta estructura y sensibilidad.',
     palette: ['NEGRO', 'MARFIL', 'ORO'],
-    archiveToggle: 'VER EL ARCHIVO DE SÍMBOLOS +',
     identities: [
       {
         index: '01 / 03',
@@ -238,14 +237,22 @@ export const es = {
         alt: 'Monograma Archon de metal oscuro con reflejos dorados',
       },
     ],
-    archive: [
-      { label: 'Consultancies / composición', alt: 'Logo de Archon Consultancies' },
-      { label: 'Archon / principal', alt: 'Logo Archon principal' },
-      { label: 'Arquitectura / sólido', alt: 'Símbolo sólido Archon' },
-      { label: 'Arquitectura / contorno', alt: 'Símbolo de contorno Archon' },
-      { label: 'Archon / contorno', alt: 'Logo Archon de contorno' },
-      { label: 'Atelier / monograma', alt: 'Monograma Archon Atelier' },
-    ],
+  },
+  automations: {
+    kicker: 'AUTOMATIZACIONES',
+    title: 'Flujos que trabajan solos.',
+    lead: 'Automatizaciones que he construido con n8n y modelos de IA. Cada una resuelve una tarea concreta de principio a fin.',
+    whatLabel: 'Qué hace',
+    useLabel: 'Para qué sirve',
+    flowLabel: 'Pasos del flujo',
+    item: {
+      name: 'Auditor web · Archon',
+      tagline: 'De la dirección de una web a un informe de auditoría.',
+      what: 'Recibe una URL y recoge la portada, cuatro páginas clave, robots.txt, sitemap.xml y la velocidad medida con Google PageSpeed. Después, cuatro análisis con un modelo de IA local (Nemotron) generan el informe, un resumen y un borrador de email.',
+      use: 'Sirve para preparar una primera propuesta a partir de datos reales de la web del cliente.',
+      steps: ['Recogida de datos', 'Análisis con IA local', 'Informe y email'],
+      stack: 'n8n · Nemotron (local) · Google PageSpeed',
+    },
   },
   method: {
     kicker: '03 / CÓMO PIENSO',

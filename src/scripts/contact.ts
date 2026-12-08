@@ -46,6 +46,8 @@ export function initContact(): void {
       openLink.hidden = false;
     }
     if (status) status.textContent = form.dataset.ready ?? '';
+    // Abre el correo del visitante con el mensaje ya escrito. Si no hay programa de correo, queda el enlace de abajo.
+    window.location.href = href;
   });
 }
 
