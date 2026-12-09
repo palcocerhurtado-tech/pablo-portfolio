@@ -103,21 +103,76 @@ const arD: string = "M5200 6610 c-468 -125 -999 -358 -1613 -707 -82 -46 -269 -14
                 </g>
               )}
               {i === 1 && (
-                <g class="uscene__float">
-                  <g transform="translate(72 137) scale(1.5)">
-                    <g transform="translate(0 150) scale(0.1 -0.1)" class="uscene__star-brand">
-                      {starD.map((d) => <path d={d} />)}
-                    </g>
+                <g class="uscene__rise" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <g class="uscene__draw" stroke="#F4F1EC">
+                    <path pathLength="100" d="M144 130H256" />
+                    <path pathLength="100" d="M144 130L88 190" />
+                    <path pathLength="100" d="M256 130L312 190" />
+                    <path pathLength="100" d="M88 190V310" />
+                    <path pathLength="100" d="M312 190V310" />
+                    <path pathLength="100" d="M88 310L144 370" />
+                    <path pathLength="100" d="M312 310L256 370" />
+                    <path pathLength="100" d="M144 370H256" />
+                    <path pathLength="100" d="M144 130V210" />
+                    <path pathLength="100" d="M256 130V210" />
+                    <path pathLength="100" d="M88 190L144 210" />
+                    <path pathLength="100" d="M88 310L144 290" />
+                    <path pathLength="100" d="M312 190L256 210" />
+                    <path pathLength="100" d="M312 310L256 290" />
+                    <path pathLength="100" d="M144 290V370" />
+                    <path pathLength="100" d="M256 290V370" />
+                    <path pathLength="100" d="M144 210H256" />
+                    <path pathLength="100" d="M144 210V290" />
+                    <path pathLength="100" d="M256 210V290" />
+                    <path pathLength="100" d="M144 290H256" />
+                  </g>
+                  <g class="uscene__draw" stroke="#C6AB77">
+                    <path pathLength="100" d="M200 243V210" />
+                    <path pathLength="100" d="M207 250H256" />
+                    <path pathLength="100" d="M200 257V290" />
+                    <path pathLength="100" d="M193 250H144" />
+                  </g>
+                  <g fill="#F4F1EC" stroke="none">
+                    <circle cx="144" cy="130" r="3" />
+                    <circle cx="256" cy="130" r="3" />
+                    <circle cx="312" cy="190" r="3" />
+                    <circle cx="312" cy="310" r="3" />
+                    <circle cx="256" cy="370" r="3" />
+                    <circle cx="144" cy="370" r="3" />
+                    <circle cx="88" cy="310" r="3" />
+                    <circle cx="88" cy="190" r="3" />
+                    <circle cx="144" cy="210" r="3" />
+                    <circle cx="256" cy="210" r="3" />
+                    <circle cx="256" cy="290" r="3" />
+                    <circle cx="144" cy="290" r="3" />
+                  </g>
+                  <g fill="#C6AB77" stroke="none">
+                    <circle cx="200" cy="210" r="2.5" />
+                    <circle cx="256" cy="250" r="2.5" />
+                    <circle cx="200" cy="290" r="2.5" />
+                    <circle cx="144" cy="250" r="2.5" />
+                  </g>
+                  <g class="uscene__core" stroke="#C6AB77">
+                    <circle cx="200" cy="250" r="7" />
+                    <circle cx="200" cy="250" r="2" fill="#C6AB77" stroke="none" />
                   </g>
                 </g>
               )}
               {i === 2 && (
-                <g class="uscene__float">
-                  <g transform="translate(60 130) scale(0.36)">
-                    <g transform="translate(0 665) scale(0.1 -0.1)">
-                      <path d={arD} />
-                    </g>
-                  </g>
+                <g class="uscene__rise" fill="none" stroke="#F4F1EC" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path class="uscene__draw" pathLength="100" d="M78 339C90 337 99 328 107 311" stroke-width="1" />
+                  <path class="uscene__draw" pathLength="100" d="M107 311C126 269 144 211 164 161" />
+                  <path class="uscene__draw" pathLength="100" d="M164 161C166 155 169 152 171 157C177 176 183 204 190 234" stroke-width="2" />
+                  <path class="uscene__draw" pathLength="100" d="M190 234C198 269 205 302 213 335" stroke-width="2.8" />
+                  <path class="uscene__draw" pathLength="100" d="M213 335C207 313 200 286 194 263" stroke-width="1.8" />
+                  <path class="uscene__draw" pathLength="100" d="M194 263C170 263 145 265 123 270" />
+                  <path class="uscene__draw" pathLength="100" d="M123 270C150 266 183 258 211 248C215 273 215 306 213 335" stroke-width="1" />
+                  <path class="uscene__draw" pathLength="100" d="M213 335C219 280 225 214 232 159" stroke-width="2.4" />
+                  <path class="uscene__draw" pathLength="100" d="M232 159C254 153 276 155 290 167" />
+                  <path class="uscene__draw" pathLength="100" d="M290 167C308 183 298 207 279 222C262 235 241 242 222 244" stroke-width="2.2" />
+                  <path class="uscene__draw" pathLength="100" d="M222 244C246 251 261 286 281 317" stroke-width="2.6" />
+                  <path class="uscene__draw" pathLength="100" d="M281 317C294 337 307 345 319 331" />
+                  <circle class="uscene__core" cx="321.5" cy="328.5" r="3.5" fill="#C6AB77" stroke="none" />
                 </g>
               )}
             </svg>
@@ -257,6 +312,9 @@ const arD: string = "M5200 6610 c-468 -125 -999 -358 -1613 -707 -82 -46 -269 -14
     }
     .uscene__gold path {
       animation-delay: 0.2s;
+    }
+    .uscene__core {
+      animation: uscene-glow 3.6s var(--ease-in-out) infinite alternate;
     }
     .uscene__star-brand {
       fill: var(--oro-claro);
