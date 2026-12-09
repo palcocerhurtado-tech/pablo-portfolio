@@ -30,26 +30,40 @@ function initFilters(section: HTMLElement): void {
 
       const matches = (li: HTMLElement): boolean => key === 'all' || (li.dataset.filters ?? '').split(' ').includes(key);
       const animate = !reduced() && !document.documentElement.dataset.motion?.includes('paused');
-      const state = animate ? Flip.getState(items) : null;
+
+      // El filtrado va primero y no depende de la animación: si Flip falla en algún navegador,
+      // las tarjetas y el contador se actualizan igualmente.
+      let state: ReturnType<typeof Flip.getState> | null = null;
+      if (animate) {
+        try {
+          state = Flip.getState(items);
+        } catch {
+          state = null;
+        }
+      }
 
       items.forEach((li) => {
         li.hidden = !matches(li);
       });
 
-      if (state) {
-        Flip.from(state, {
-          duration: 0.48,
-          ease: 'power2.out',
-          onEnter: (els) => gsap.fromTo(els, { opacity: 0 }, { opacity: 1, duration: 0.4 }),
-          onComplete: () => ScrollTrigger.refresh(),
-        });
-      } else {
-        ScrollTrigger.refresh();
-      }
-
       if (countEl) {
         const n = items.filter(matches).length;
         countEl.textContent = `${String(n).padStart(2, '0')} ${countEl.dataset.label ?? ''}`.trim();
+      }
+
+      try {
+        if (state) {
+          Flip.from(state, {
+            duration: 0.48,
+            ease: 'power2.out',
+            onEnter: (els) => gsap.fromTo(els, { opacity: 0 }, { opacity: 1, duration: 0.4 }),
+            onComplete: () => ScrollTrigger.refresh(),
+          });
+        } else {
+          ScrollTrigger.refresh();
+        }
+      } catch {
+        // Sin animación: las tarjetas ya están filtradas.
       }
     });
   });
