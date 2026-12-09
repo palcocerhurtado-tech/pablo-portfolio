@@ -1,7 +1,6 @@
 ---
-// 06 · Contacto. La clave de bóveda desciende y encaja sobre el arco de la sección (con movimiento activo).
+// 06 · Contacto. Sin arcos ni ornamentos de bóveda: formulario y datos de contacto.
 // El formulario no envía nada: prepara un mailto: y el mensaje lo envía Pablo desde su correo.
-import Keystone from './Keystone.astro';
 import type { Dict } from '../i18n/es';
 
 interface Props {
@@ -14,10 +13,6 @@ const subjectBase = t.contact.mailSubject;
 
 <section class="contact" id="contacto" data-theme="dark" aria-labelledby="contact-title" data-contact>
   <div class="container contact__inner">
-    <div class="vault" data-vault aria-hidden="true">
-      <Keystone class="vault__key" />
-    </div>
-
     <p class="kicker mono">{t.contact.kicker}</p>
     <div class="contact__top">
       <h2 id="contact-title" class="contact__title">
@@ -101,31 +96,6 @@ const subjectBase = t.contact.mailSubject;
       position: relative;
       display: grid;
       gap: var(--s-6);
-    }
-
-    /* Clave de bóveda: encima del arco de la sección. */
-    .vault {
-      position: absolute;
-      left: 50%;
-      top: calc(var(--section-y) * -0.5);
-      width: clamp(90px, 10vw, 150px);
-      transform: translateX(-50%);
-      pointer-events: none;
-    }
-    .vault__key {
-      display: block;
-      width: 100%;
-      height: auto;
-      fill: var(--oro);
-    }
-    html[data-motion='running'].js .vault__key {
-      transition:
-        transform 1.2s var(--ease-in-out),
-        opacity 0.6s var(--ease-out);
-    }
-    html[data-motion='running'].js .vault:not(.is-seated) .vault__key {
-      transform: translateY(-180px);
-      opacity: 0;
     }
 
     .contact__top {

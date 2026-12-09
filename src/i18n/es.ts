@@ -220,14 +220,14 @@ export const es = {
         title: 'Todo empieza con una visión.',
         copy: 'La identidad matriz de Archon. Estrategia, creatividad y tecnología bajo una misma dirección.',
         name: 'Archon Consultancies',
-        alt: 'Arquitectura Archon en mármol negro y oro',
+        alt: 'Dos círculos entrelazados en negro y oro',
       },
       {
         index: '02 / 03',
         title: 'Inteligencia con estructura.',
-        copy: 'El arco como idea de construcción. Un lenguaje visual preciso para asistentes, automatizaciones y productos digitales.',
+        copy: 'La estructura como idea de construcción. Un lenguaje visual preciso para asistentes, automatizaciones y productos digitales.',
         name: 'Archon Intelligence',
-        alt: 'Arco y emblema Archon sobre mármol claro',
+        alt: 'Cuadrado con diagonales y un punto dorado',
       },
       {
         index: '03 / 03',

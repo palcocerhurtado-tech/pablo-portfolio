@@ -1,10 +1,7 @@
 ---
-// 02 · Universo Archon. Escritorio: texto sticky a la izquierda con crossfade, imágenes a sangre a la derecha.
-// Móvil: tres bloques apilados (texto e imagen por identidad). Sin JS todo queda visible.
-import { Picture } from 'astro:assets';
-import templeImg from '../assets/work/archon-temple-dark.webp';
-import marbleImg from '../assets/universe-marble.webp';
-import metalImg from '../assets/work/atelier-metal.webp';
+// 02 · Universo Archon. Escritorio: texto sticky a la izquierda con crossfade, escenas a la derecha.
+// Móvil: tres bloques apilados (texto y escena por identidad). Sin JS todo queda visible.
+// Las escenas son composiciones SVG con movimiento suave (sin fotos ni arcos), como las velas de QuantBot.
 import type { Dict } from '../i18n/es';
 
 interface Props {
@@ -12,8 +9,6 @@ interface Props {
 }
 const { t } = Astro.props;
 
-const images: ImageMetadata[] = [templeImg, marbleImg, metalImg];
-// Una marca simple por identidad, dibujada aquí (sin arcos ni recursos de brand/). Son decorativas.
 ---
 
 <section class="universe" id="estudio" data-theme="dark" aria-labelledby="universe-title" data-universe>
@@ -67,15 +62,33 @@ const images: ImageMetadata[] = [templeImg, marbleImg, metalImg];
       t.universe.identities.map((it, i) => (
         <figure class="universe__figure" data-figure={i}>
           <div class="universe__img" data-parallax>
-            <Picture
-              src={images[i]}
-              formats={['avif', 'webp']}
-              fallbackFormat="webp"
-              widths={[720, 1080, 1440]}
-              sizes="(min-width: 900px) 58vw, 100vw"
-              alt={it.alt}
-              loading="lazy"
-            />
+            <svg class={`uscene uscene--${i}`} viewBox="0 0 400 500" role="img" aria-label={it.alt} focusable="false">
+              {i === 0 && (
+                <>
+                  <g class="uscene__orbit">
+                    <circle cx="200" cy="250" r="150" class="uscene__ring" />
+                    <circle cx="200" cy="100" r="5" class="uscene__dot" />
+                  </g>
+                  <circle cx="165" cy="250" r="88" class="uscene__line uscene__line--a" />
+                  <circle cx="235" cy="250" r="88" class="uscene__line uscene__line--b is-accent" />
+                </>
+              )}
+              {i === 1 && (
+                <>
+                  <path d="M100 150H300V350H100Z" class="uscene__line uscene__line--a" />
+                  <path d="M100 150L300 350M300 150L100 350" class="uscene__line uscene__line--b" />
+                  <circle cx="200" cy="250" r="9" class="uscene__node is-accent" />
+                  <circle cx="100" cy="150" r="4" class="uscene__node" />
+                  <circle cx="300" cy="350" r="4" class="uscene__node" />
+                </>
+              )}
+              {i === 2 && (
+                <>
+                  <path d="M100 370L200 130L300 370" class="uscene__line uscene__line--a" />
+                  <path d="M140 290H260" class="uscene__bar is-accent" />
+                </>
+              )}
+            </svg>
           </div>
         </figure>
       ))
@@ -175,13 +188,57 @@ const images: ImageMetadata[] = [templeImg, marbleImg, metalImg];
     }
     .universe__img {
       position: absolute;
-      inset: -12% 0;
+      inset: 0;
       will-change: transform;
     }
-    .universe__img :global(img) {
+    .uscene {
+      display: block;
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      fill: none;
+      stroke: var(--marmol);
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .uscene .is-accent {
+      stroke: var(--oro-claro);
+    }
+    .uscene__ring {
+      stroke: rgb(244 241 236 / 0.14);
+      stroke-dasharray: 4 8;
+    }
+    .uscene__dot {
+      fill: var(--oro-claro);
+      stroke: none;
+    }
+    .uscene__node {
+      fill: var(--oro-claro);
+      stroke: none;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: uscene-pulse 3.2s var(--ease-in-out) infinite;
+    }
+    .uscene__node:not(.is-accent) {
+      fill: var(--marmol);
+      animation: none;
+    }
+    .uscene__line {
+      stroke-dasharray: 1400;
+      stroke-dashoffset: 1400;
+      animation: uscene-draw 2.4s var(--ease-out) forwards;
+    }
+    .uscene__line--b {
+      animation-delay: 0.35s;
+    }
+    .uscene__bar {
+      transform-box: view-box;
+      animation: uscene-slide 5s var(--ease-in-out) infinite alternate;
+    }
+    .uscene__orbit {
+      transform-box: view-box;
+      transform-origin: 200px 250px;
+      animation: uscene-spin 28s linear infinite;
     }
     .universe__index {
       margin: 0;
@@ -269,7 +326,7 @@ const images: ImageMetadata[] = [templeImg, marbleImg, metalImg];
         order: 0;
         height: 100dvh;
         aspect-ratio: auto;
-        margin: 0 calc(var(--gutter) * -1) 0 0;
+        margin: 0;
       }
       .universe__figure[data-figure='0'] {
         grid-row: 1;
@@ -297,6 +354,28 @@ const images: ImageMetadata[] = [templeImg, marbleImg, metalImg];
       }
     }
 
+    @keyframes uscene-draw {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+    @keyframes uscene-pulse {
+      50% {
+        transform: scale(1.8);
+        opacity: 0.6;
+      }
+    }
+    @keyframes uscene-slide {
+      to {
+        transform: translateX(-36px);
+      }
+    }
+    @keyframes uscene-spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
     @keyframes curtain {
       from {
         clip-path: inset(0 0 0 0 round 0);
@@ -313,7 +392,21 @@ const images: ImageMetadata[] = [templeImg, marbleImg, metalImg];
       }
     }
 
+    html[data-motion='paused'] .uscene * {
+      animation: none !important;
+    }
+    html[data-motion='paused'] .uscene__line {
+      stroke-dashoffset: 0;
+    }
+
     @media (prefers-reduced-motion: reduce) {
+      .uscene *,
+      .uscene {
+        animation: none !important;
+      }
+      .uscene__line {
+        stroke-dashoffset: 0;
+      }
       .universe.is-curtain .universe__veil {
         animation: none;
         display: none;

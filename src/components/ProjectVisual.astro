@@ -3,8 +3,6 @@
 // Las composiciones son decorativas: no muestran datos ni resultados.
 import { Picture } from 'astro:assets';
 import eqclypsePhoto from '../assets/work/eqclypse-photo.webp';
-import archonTemple from '../assets/work/archon-temple-dark.webp';
-import atelierMetal from '../assets/work/atelier-metal.webp';
 import atelierPaper from '../assets/work/atelier-paper-wordmark.webp';
 import type { Dict } from '../i18n/es';
 
@@ -19,13 +17,13 @@ if (!project) throw new Error(`Proyecto desconocido: ${id}`);
 
 const images: Record<string, ImageMetadata> = {
   eqclypse: eqclypsePhoto,
-  archon: archonTemple,
-  atelier: atelierMetal,
   openstudio: atelierPaper,
 };
 const image = images[id];
 
 // Velas decorativas de QuantBot: alturas fijas (sin datos).
+// Archon y Atelier usan composiciones propias con movimiento (sin arcos ni fotos de marca).
+const pillars = Array.from({ length: 7 }, (_, i) => ({ x: 26 + i * 40, h: 70 + ((i * 47) % 90), delay: i * 220 }));
 const candles = Array.from({ length: 14 }, (_, i) => ({
   x: 14 + i * 21,
   body: 26 + ((i * 53) % 70),
@@ -47,6 +45,32 @@ const candles = Array.from({ length: 14 }, (_, i) => ({
         sizes={sizes}
         alt={project.alt}
       />
+    </div>
+  )
+}
+
+{
+  id === 'archon' && (
+    <div class="visual visual--pillars" aria-hidden="true">
+      <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" focusable="false">
+        {pillars.map((p) => (
+          <rect class="pillar" style={`--i: ${p.delay}ms`} x={p.x} y={200 - p.h - 30} width="4" height={p.h} />
+        ))}
+        <line class="pillar-base" x1="0" x2="320" y1="170" y2="170" />
+      </svg>
+    </div>
+  )
+}
+
+{
+  id === 'atelier' && (
+    <div class="visual visual--rules" aria-hidden="true">
+      <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" focusable="false">
+        <line class="rule" x1="40" x2="280" y1="60" y2="60" />
+        <line class="rule" x1="40" x2="200" y1="100" y2="100" />
+        <line class="rule" x1="40" x2="240" y1="140" y2="140" />
+        <line class="rule-accent" x1="40" x2="120" y1="100" y2="100" />
+      </svg>
     </div>
   )
 }
@@ -176,6 +200,56 @@ const candles = Array.from({ length: 14 }, (_, i) => ({
       font-family: var(--font-serif);
       font-size: clamp(1.6rem, 3.4vw, 2.6rem);
       line-height: 1.1;
+    }
+
+    .visual--pillars svg,
+    .visual--rules svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .pillar {
+      fill: var(--oro-claro);
+      opacity: 0.85;
+      transform-box: fill-box;
+      transform-origin: bottom;
+    }
+    .pillar-base {
+      stroke: rgb(244 241 236 / 0.25);
+      stroke-width: 1;
+    }
+    html[data-motion='running'] .pillar {
+      animation: pillar 4.4s var(--ease-in-out) infinite alternate;
+      animation-delay: var(--i);
+    }
+    @keyframes pillar {
+      from {
+        transform: scaleY(0.35);
+      }
+      to {
+        transform: scaleY(1);
+      }
+    }
+    .rule {
+      stroke: rgb(244 241 236 / 0.3);
+      stroke-width: 1;
+    }
+    .rule-accent {
+      stroke: var(--oro-claro);
+      stroke-width: 2;
+      stroke-dasharray: 80 400;
+    }
+    html[data-motion='running'] .rule-accent {
+      animation: rule-slide 5.2s var(--ease-in-out) infinite alternate;
+    }
+    @keyframes rule-slide {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(160px);
+      }
     }
 
     .visual--candles svg {

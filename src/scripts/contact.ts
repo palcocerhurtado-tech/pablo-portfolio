@@ -1,5 +1,4 @@
-// 06 · Contacto: copiar el correo corporativo, preparar un mailto: (sin enviar nada) y la clave de bóveda.
-const SEATED = 'is-seated';
+// 06 · Contacto: copiar el correo corporativo y preparar un mailto: (sin enviar nada).
 
 /** Comportamiento de formulario y copia. Se monta una sola vez. */
 export function initContact(): void {
@@ -49,25 +48,4 @@ export function initContact(): void {
     // Abre el correo del visitante con el mensaje ya escrito. Si no hay programa de correo, queda el enlace de abajo.
     window.location.href = href;
   });
-}
-
-/** La clave de bóveda desciende y encaja al llegar a la sección. Devuelve la función que desmonta. */
-export function mountVault(animate: boolean): () => void {
-  const vault = document.querySelector<HTMLElement>('[data-vault]');
-  if (!vault) return () => {};
-  if (!animate) {
-    vault.classList.add(SEATED);
-    return () => {};
-  }
-  const io = new IntersectionObserver(
-    (entries) => {
-      if (entries.some((e) => e.isIntersecting)) {
-        vault.classList.add(SEATED);
-        io.disconnect();
-      }
-    },
-    { threshold: 0.35 },
-  );
-  io.observe(vault);
-  return () => io.disconnect();
 }

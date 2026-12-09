@@ -222,14 +222,14 @@ export const en: Dict = {
         title: 'Everything starts with a vision.',
         copy: 'The parent identity of Archon. Strategy, creativity and technology under one direction.',
         name: 'Archon Consultancies',
-        alt: 'Archon architecture in black marble and gold',
+        alt: 'Two interlocking circles in black and gold',
       },
       {
         index: '02 / 03',
         title: 'Intelligence with structure.',
-        copy: 'The arch as an idea of construction. A precise visual language for assistants, automations and digital products.',
+        copy: 'Structure as an idea of construction. A precise visual language for assistants, automations and digital products.',
         name: 'Archon Intelligence',
-        alt: 'Archon arch and emblem on light marble',
+        alt: 'Square with diagonals and a gold point',
       },
       {
         index: '03 / 03',

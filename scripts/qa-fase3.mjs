@@ -74,11 +74,6 @@ const skipIntro = async (page, path = '/') => {
   await page.waitForTimeout(500);
   await page.locator('#certificaciones').screenshot({ path: `${OUT}/qa-certificaciones-escritorio.png` });
 
-  // Contacto: la clave de bóveda encaja al entrar en la sección.
-  await page.locator('[data-vault]').scrollIntoViewIfNeeded();
-  await page.waitForTimeout(1400);
-  const seated = await page.locator('[data-vault]').evaluate((el) => el.classList.contains('is-seated'));
-  check('Contacto: la clave de bóveda encaja al verla', seated);
   await page.locator('#contacto').screenshot({ path: `${OUT}/qa-contacto-escritorio.png` });
 
   // Copiar el correo corporativo: estado anunciado y contenido del portapapeles.
@@ -155,8 +150,6 @@ const skipIntro = async (page, path = '/') => {
   await skipIntro(page);
   await page.locator('#contacto').scrollIntoViewIfNeeded();
   await page.waitForTimeout(400);
-  const seated = await page.locator('[data-vault]').evaluate((el) => el.classList.contains('is-seated'));
-  check('Movimiento reducido: la bóveda aparece encajada sin animación', seated);
   const cursor = await page.evaluate(() => document.documentElement.classList.contains('has-cursor'));
   check('Movimiento reducido: sin cursor personalizado', cursor === false);
   check('Movimiento reducido: consola limpia (Fase 3)', issues.console.length === 0, issues.console.slice(0, 2).join(' | '));

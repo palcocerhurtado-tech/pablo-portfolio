@@ -9,7 +9,6 @@ import { mountUniverse } from './universe';
 import { mountFill } from './fill';
 import { mountPointer } from './pointer';
 import { mountCursor } from './cursor';
-import { mountVault } from './contact';
 import { mountReveal } from './reveal';
 
 const canAnimate = (): boolean =>
@@ -30,7 +29,6 @@ export function initFeatures(): void {
       mountReveal(animate),
       mountPointer(animate),
       mountCursor(animate),
-      mountVault(animate),
     ];
   };
   const unmount = (): void => {
