@@ -72,12 +72,33 @@ const arD: string = "M5200 6610 c-468 -125 -999 -358 -1613 -707 -82 -46 -269 -14
           <div class="universe__img" data-parallax>
             <svg class={`uscene uscene--${i}`} viewBox="0 0 400 500" role="img" aria-label={it.alt} focusable="false">
               {i === 0 && (
-                <g class="uscene__rise">
-                  <g transform="translate(72 121) scale(0.46)">
-                    <g transform="translate(0 561) scale(0.1 -0.1)" class="uscene__arch">
-                      {archD.map((d) => <path d={d} />)}
-                    </g>
-                    <polygon class="uscene__key" points="218,0 330,0 292,118 258,118" />
+                <g class="uscene__rise" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle class="uscene__idea" cx="200" cy="250" r="3" />
+                  <g class="uscene__draw uscene__gold" stroke="#C6AB77">
+                    <path pathLength="100" d="M200 247V132" />
+                    <path pathLength="100" d="M200 253V374" />
+                    <path pathLength="100" d="M200 374H108" />
+                    <path pathLength="100" d="M200 374H292" />
+                    <path pathLength="100" d="M197 250H150" />
+                    <path pathLength="100" d="M203 250H250" />
+                    <path pathLength="100" d="M200 132H112" />
+                    <path pathLength="100" d="M200 132H288" />
+                  </g>
+                  <g class="uscene__draw" stroke="#F4F1EC">
+                    <path pathLength="100" d="M108 362H292V374H108Z" />
+                    <path pathLength="100" d="M96 374V386H304V374" />
+                    <path pathLength="100" d="M84 398H316" />
+                    <path pathLength="100" d="M138 164V350" />
+                    <path pathLength="100" d="M150 164V350" />
+                    <path pathLength="100" d="M130 152V164H158V152" />
+                    <path pathLength="100" d="M130 362V350H158V362" />
+                    <path pathLength="100" d="M250 164V350" />
+                    <path pathLength="100" d="M262 164V350" />
+                    <path pathLength="100" d="M242 152V164H270V152" />
+                    <path pathLength="100" d="M242 362V350H270V362" />
+                    <path pathLength="100" d="M112 140V152H288V140" />
+                    <path pathLength="100" d="M104 124V140H296V124" />
+                    <path pathLength="100" d="M96 112H304V124H96Z" />
                   </g>
                 </g>
               )}
@@ -223,6 +244,19 @@ const arD: string = "M5200 6610 c-468 -125 -999 -358 -1613 -707 -82 -46 -269 -14
     }
     .uscene__ar {
       fill: var(--marmol);
+    }
+    .uscene__idea {
+      fill: var(--oro-claro);
+      stroke: none;
+      animation: uscene-glow 3.6s var(--ease-in-out) infinite alternate;
+    }
+    .uscene__draw path {
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+      animation: uscene-draw 2.2s var(--ease-out) forwards;
+    }
+    .uscene__gold path {
+      animation-delay: 0.2s;
     }
     .uscene__star-brand {
       fill: var(--oro-claro);
@@ -420,7 +454,8 @@ const arD: string = "M5200 6610 c-468 -125 -999 -358 -1613 -707 -82 -46 -269 -14
     html[data-motion='paused'] .uscene * {
       animation: none !important;
     }
-    html[data-motion='paused'] .uscene__line {
+    html[data-motion='paused'] .uscene__line,
+    html[data-motion='paused'] .uscene__draw path {
       stroke-dashoffset: 0;
     }
 
@@ -429,7 +464,8 @@ const arD: string = "M5200 6610 c-468 -125 -999 -358 -1613 -707 -82 -46 -269 -14
       .uscene {
         animation: none !important;
       }
-      .uscene__line {
+      .uscene__line,
+      .uscene__draw path {
         stroke-dashoffset: 0;
       }
       .universe.is-curtain .universe__veil {
